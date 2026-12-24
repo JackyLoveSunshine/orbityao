@@ -4,6 +4,34 @@
 
 Calculate Chinese charts from your **server** and receive structured JSON. Try [the chart website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/) without integrating an API. This repository contains lightweight Python and Node.js clients, TypeScript declarations and HTTP examples. Calculations require the hosted service. No local prediction model, browser key or third-party runtime package is needed.
 
+## Try all 26 examples offline
+
+Download the repository and open its root. Choose Python 3.10+ or Node.js 20+. No account, key, network or credits are needed after download. Or open [the BaZi JSON](samples/bazi.json) directly.
+
+```bash
+python3 examples/demo.py --list
+python3 examples/demo.py bazi
+```
+
+```bash
+node examples/demo.mjs --list
+node examples/demo.mjs bazi
+```
+
+Replace `bazi` with an ID from [the example index](EXAMPLES.md), e.g. `ziwei_lunar` or `liuyao_castTime`. Each file pairs the API path and fixed synthetic request with the full saved sandbox response. Look for 辛巳, 庚寅, 丁卯, 甲辰 in the BaZi chart. Charts include sections and professional tables. Studies return sections. The `offline-` request ID is synthetic.
+
+```python
+from sdk.python.orbityao_demo import demo
+print(demo("bazi")["response"]["result"]["chart"])
+```
+
+```js
+import { demo } from './sdk/node/demo.mjs'
+console.log(demo('bazi').response.result.chart)
+```
+
+Run the Python snippet from the checkout root or save the JS snippet there as an .mjs file. Keep the samples directory in place. Only fixed IDs work. Editing JSON never recalculates a chart. To check the snapshots run `python3 -B tests/demo.py` and `node tests/demo.mjs`. For live sandbox requests follow the steps below. Custom input requires production access.
+
 ## First chart in three steps
 
 1. Sign in to OrbitYao, enable developer access and create a **sandbox** key in the console. Check available credits. Keep keys on your server.

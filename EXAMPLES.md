@@ -4,6 +4,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## bazi_chart standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/bazi.json) · ID `bazi`
+
 `POST /developer/v1/engines/bazi/calculations`
 
 ```json
@@ -17,6 +19,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## ziwei_chart standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/ziwei.json) · ID `ziwei`
+
 `POST /developer/v1/engines/ziwei/calculations`
 
 ```json
@@ -28,6 +32,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## ziwei_chart lunar
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/ziwei_lunar.json) · ID `ziwei_lunar`
 
 `POST /developer/v1/engines/ziwei/calculations`
 
@@ -43,6 +49,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## ziwei_stars standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/ziwei_stars.json) · ID `ziwei_stars`
 
 `POST /developer/v1/engines/ziwei/studies/stars`
 
@@ -65,6 +73,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## ziwei_fly standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/ziwei_fly.json) · ID `ziwei_fly`
+
 `POST /developer/v1/engines/ziwei/studies/fly`
 
 ```json
@@ -84,6 +94,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## ziwei_software standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/ziwei_software.json) · ID `ziwei_software`
+
 `POST /developer/v1/engines/ziwei/studies/software`
 
 ```json
@@ -97,6 +109,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## qimen_chart standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/qimen.json) · ID `qimen`
+
 `POST /developer/v1/engines/qimen/calculations`
 
 ```json
@@ -107,6 +121,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## qimen_qin standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/qimen_qin.json) · ID `qimen_qin`
 
 `POST /developer/v1/engines/qimen/studies/qin`
 
@@ -120,6 +136,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## qimen_cycle standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/qimen_cycle.json) · ID `qimen_cycle`
 
 `POST /developer/v1/engines/qimen/studies/cycle`
 
@@ -138,6 +156,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## meihua_chart standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/meihua.json) · ID `meihua`
+
 `POST /developer/v1/engines/meihua/calculations`
 
 ```json
@@ -149,6 +169,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## meihua_count standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/meihua_count.json) · ID `meihua_count`
+
 `POST /developer/v1/engines/meihua/studies/count`
 
 ```json
@@ -159,6 +181,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## meihua_tone standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/meihua_tone.json) · ID `meihua_tone`
 
 `POST /developer/v1/engines/meihua/studies/tone`
 
@@ -177,6 +201,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## meihua_knife standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/meihua_knife.json) · ID `meihua_knife`
+
 `POST /developer/v1/engines/meihua/studies/knife`
 
 ```json
@@ -187,6 +213,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## meihua_ox standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/meihua_ox.json) · ID `meihua_ox`
 
 `POST /developer/v1/engines/meihua/studies/ox`
 
@@ -200,6 +228,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## liuren_chart standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuren.json) · ID `liuren`
+
 `POST /developer/v1/engines/liuren/calculations`
 
 ```json
@@ -212,6 +242,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## liuren_book standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuren_book.json) · ID `liuren_book`
 
 `POST /developer/v1/engines/liuren/studies/book`
 
@@ -228,6 +260,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## liuren_clock standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuren_clock.json) · ID `liuren_clock`
+
 `POST /developer/v1/engines/liuren/studies/clock`
 
 ```json
@@ -240,6 +274,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## liuyao_chart standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao.json) · ID `liuyao`
 
 `POST /developer/v1/engines/liuyao/calculations`
 
@@ -258,6 +294,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## liuyao_count standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_count.json) · ID `liuyao_count`
+
 `POST /developer/v1/engines/liuyao/studies/count`
 
 ```json
@@ -268,6 +306,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## liuyao_tone standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_tone.json) · ID `liuyao_tone`
 
 `POST /developer/v1/engines/liuyao/studies/tone`
 
@@ -286,6 +326,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## liuyao_knife standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_knife.json) · ID `liuyao_knife`
+
 `POST /developer/v1/engines/liuyao/studies/knife`
 
 ```json
@@ -296,6 +338,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## liuyao_ox standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_ox.json) · ID `liuyao_ox`
 
 `POST /developer/v1/engines/liuyao/studies/ox`
 
@@ -308,6 +352,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## liuyao_coins standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_coins.json) · ID `liuyao_coins`
 
 `POST /developer/v1/engines/liuyao/studies/coins`
 
@@ -326,6 +372,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## liuyao_coins2 standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_coins2.json) · ID `liuyao_coins2`
+
 `POST /developer/v1/engines/liuyao/studies/coins2`
 
 ```json
@@ -343,6 +391,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 
 ## liuyao_stalk standard
 
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_stalk.json) · ID `liuyao_stalk`
+
 `POST /developer/v1/engines/liuyao/studies/stalk`
 
 ```json
@@ -359,6 +409,8 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
 ```
 
 ## liuyao_castTime standard
+
+[Offline JSON · 完整请求和结果 · 完整請求與結果](samples/liuyao_castTime.json) · ID `liuyao_castTime`
 
 `POST /developer/v1/engines/liuyao/studies/castTime`
 

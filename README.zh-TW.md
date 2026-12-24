@@ -4,6 +4,34 @@
 
 從伺服器呼叫八字、紫微斗數、奇門遁甲、梅花易數、大六壬及六爻，取得結構化 JSON。排盤由雲端完成。Python 和 Node.js 用戶端不需額外套件，附 TypeScript 型別宣告。
 
+## 免註冊、免金鑰體驗 26 組範例
+
+下載專案後，在根目錄選用 Python 3.10+ 或 Node.js 20+ 執行。無需連網，不扣額度。也可以直接開啟[八字完整結果](samples/bazi.json)。
+
+```bash
+python3 examples/demo.py --list
+python3 examples/demo.py bazi
+```
+
+```bash
+node examples/demo.mjs --list
+node examples/demo.mjs bazi
+```
+
+將 `bazi` 換成[範例目錄](EXAMPLES.md)中的任一 ID，例如紫微農曆 `ziwei_lunar`、六爻時間起卦 `liuyao_castTime`。檔案包含介面路徑、固定的模擬請求和完整沙盒回應快照。八字四柱應為辛巳、庚寅、丁卯、甲辰。主盤包含詳表和專業資料，研習回傳對應詳表。`offline-` 開頭的編號僅供識別本機範例。
+
+```python
+from sdk.python.orbityao_demo import demo
+print(demo("bazi")["response"]["result"]["chart"])
+```
+
+```js
+import { demo } from './sdk/node/demo.mjs'
+console.log(demo('bazi').response.result.chart)
+```
+
+在專案根目錄執行 Python 片段，或將 JS 片段存成根目錄下的 .mjs 檔。保留 samples 目錄。只接受固定 ID，編輯 JSON 不會重新排盤。以 `python3 -B tests/demo.py` 和 `node tests/demo.mjs` 檢查範例。下方線上沙盒呼叫需要測試金鑰，自訂輸入需正式金鑰。
+
 ## 第一次呼叫
 
 1. 登入網站並開通開發者服務，在控制台建立測試金鑰並查看剩餘額度。

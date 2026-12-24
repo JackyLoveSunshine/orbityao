@@ -4,6 +4,34 @@
 
 从你的服务端调用八字、紫微斗数、奇门遁甲、梅花易数、大六壬、六爻，获取结构化 JSON。计算由云端完成。Python 和 Node.js 客户端均无第三方运行依赖，包含 TypeScript 类型声明。
 
+## 免注册、免密钥体验 26 组样例
+
+下载仓库后，在根目录任选 Python 3.10+ 或 Node.js 20+ 运行。无需联网，不扣额度。也可以直接打开[八字完整结果](samples/bazi.json)。
+
+```bash
+python3 examples/demo.py --list
+python3 examples/demo.py bazi
+```
+
+```bash
+node examples/demo.mjs --list
+node examples/demo.mjs bazi
+```
+
+把 `bazi` 换成[样例目录](EXAMPLES.md)里的任意 ID，例如紫微农历 `ziwei_lunar`、六爻时间起卦 `liuyao_castTime`。文件包含接口路径、固定的合成请求和完整沙盒响应快照。八字四柱应为辛巳、庚寅、丁卯、甲辰。主盘含详表和专业数据，研习返回对应的详表。`offline-` 开头的编号只用于标识本地样例。
+
+```python
+from sdk.python.orbityao_demo import demo
+print(demo("bazi")["response"]["result"]["chart"])
+```
+
+```js
+import { demo } from './sdk/node/demo.mjs'
+console.log(demo('bazi').response.result.chart)
+```
+
+在仓库根目录运行 Python 片段，或把 JS 片段保存为根目录下的 .mjs 文件。保留 samples 目录。只接受固定 ID，修改 JSON 不会重新排盘。用 `python3 -B tests/demo.py` 和 `node tests/demo.mjs` 校验样例。下面的在线沙盒调用需要测试密钥，自定义输入需正式密钥。
+
 ## 第一次调用
 
 1. 在网站登录并开通开发者服务，在控制台创建测试密钥，检查剩余额度。

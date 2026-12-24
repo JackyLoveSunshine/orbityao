@@ -1,0 +1,388 @@
+{
+  "path": "/developer/v1/engines/qimen/calculations",
+  "request": {
+    "apiVersion": "v1",
+    "mode": "CHART",
+    "input": {
+      "local": "2001-03-05T08:00",
+      "zone": "Asia/Shanghai"
+    }
+  },
+  "response": {
+    "apiVersion": "v1",
+    "mode": "CHART",
+    "engine": "qimen",
+    "requestId": "offline-qimen",
+    "result": {
+      "sections": [
+        {
+          "title": "起局信息",
+          "rows": [
+            [
+              "节气",
+              "雨水"
+            ],
+            [
+              "三元",
+              "上元"
+            ],
+            [
+              "旬首",
+              "甲辰"
+            ],
+            [
+              "值符",
+              "天辅 · 4宫"
+            ],
+            [
+              "值使",
+              "杜门 · 4宫"
+            ]
+          ]
+        }
+      ],
+      "chart": {
+        "dun": "YANG",
+        "ju": 9,
+        "palaces": [
+          {
+            "palace": 1,
+            "earthStem": "JI",
+            "heavenStem": "JI",
+            "star": "TIANPENG",
+            "door": "REST",
+            "deity": "XUANWU"
+          },
+          {
+            "palace": 2,
+            "earthStem": "GENG",
+            "heavenStem": [
+              {
+                "star": "TIANQIN",
+                "carriedStem": "GUI"
+              },
+              {
+                "star": "TIANRUI",
+                "carriedStem": "GENG"
+              }
+            ],
+            "star": [
+              {
+                "star": "TIANQIN",
+                "carriedStem": "GUI"
+              },
+              {
+                "star": "TIANRUI",
+                "carriedStem": "GENG"
+              }
+            ],
+            "door": "DEATH",
+            "deity": "TAIYIN"
+          },
+          {
+            "palace": 3,
+            "earthStem": "XIN",
+            "heavenStem": "XIN",
+            "star": "TIANCHONG",
+            "door": "INJURY",
+            "deity": "JIUTIAN"
+          },
+          {
+            "palace": 4,
+            "earthStem": "REN",
+            "heavenStem": "REN",
+            "star": "TIANFU",
+            "door": "BLOCK",
+            "deity": "CHIEF"
+          },
+          {
+            "palace": 5,
+            "earthStem": "GUI",
+            "heavenStem": null,
+            "star": null,
+            "door": null,
+            "deity": null
+          },
+          {
+            "palace": 6,
+            "earthStem": "DING",
+            "heavenStem": "DING",
+            "star": "TIANXIN",
+            "door": "OPEN",
+            "deity": "BAIHU"
+          },
+          {
+            "palace": 7,
+            "earthStem": "BING",
+            "heavenStem": "BING",
+            "star": "TIANZHU",
+            "door": "SHOCK",
+            "deity": "LIUHE"
+          },
+          {
+            "palace": 8,
+            "earthStem": "YI",
+            "heavenStem": "YI",
+            "star": "TIANREN",
+            "door": "LIFE",
+            "deity": "JIUDI"
+          },
+          {
+            "palace": 9,
+            "earthStem": "WU",
+            "heavenStem": "WU",
+            "star": "TIANYING",
+            "door": "VIEW",
+            "deity": "TENGSHE"
+          }
+        ]
+      },
+      "professional": [
+        {
+          "title": "九宫逐层对照",
+          "rows": [
+            [
+              "宫位",
+              "神",
+              "门",
+              "星",
+              "天盘",
+              "地盘"
+            ],
+            [
+              "坎1",
+              "玄武",
+              "休",
+              "蓬",
+              "己",
+              "己"
+            ],
+            [
+              "坤2",
+              "太阴",
+              "死",
+              "禽 · 芮",
+              "癸 · 庚",
+              "庚"
+            ],
+            [
+              "震3",
+              "九天",
+              "伤",
+              "冲",
+              "辛",
+              "辛"
+            ],
+            [
+              "巽4",
+              "值符",
+              "杜",
+              "辅",
+              "壬",
+              "壬"
+            ],
+            [
+              "中5",
+              "—",
+              "—",
+              "—",
+              "—",
+              "癸"
+            ],
+            [
+              "乾6",
+              "白虎",
+              "开",
+              "心",
+              "丁",
+              "丁"
+            ],
+            [
+              "兑7",
+              "六合",
+              "惊",
+              "柱",
+              "丙",
+              "丙"
+            ],
+            [
+              "艮8",
+              "九地",
+              "生",
+              "任",
+              "乙",
+              "乙"
+            ],
+            [
+              "离9",
+              "螣蛇",
+              "景",
+              "英",
+              "戊",
+              "戊"
+            ]
+          ]
+        },
+        {
+          "title": "历法与时间",
+          "rows": [
+            [
+              "当地时间",
+              "2001-03-05 08:00"
+            ],
+            [
+              "时区",
+              "Asia/Shanghai"
+            ],
+            [
+              "时差",
+              "+08:00"
+            ],
+            [
+              "世界时",
+              "2001-03-05 00:00:00Z"
+            ],
+            [
+              "排盘时间",
+              "2001-03-05 08:00"
+            ],
+            [
+              "日柱日期",
+              "2001-03-05"
+            ],
+            [
+              "时干日期",
+              "2001-03-05"
+            ]
+          ]
+        },
+        {
+          "title": "节气交接",
+          "rows": [
+            [
+              "节气",
+              "交接时间 UTC",
+              "起盘时刻"
+            ],
+            [
+              "雨水",
+              "2001-02-18 14:27:16.417Z",
+              "之后"
+            ],
+            [
+              "惊蛰",
+              "2001-03-05 12:32:30.676Z",
+              "之前"
+            ]
+          ]
+        },
+        {
+          "title": "旬空与格局",
+          "rows": [
+            [
+              "时柱旬空",
+              "寅 · 8宫、卯 · 3宫"
+            ],
+            [
+              "马星",
+              "寅 · 8宫"
+            ],
+            [
+              "天显时格",
+              "命中"
+            ],
+            [
+              "六仪击刑",
+              "命中 · 4宫"
+            ],
+            [
+              "天遁",
+              "未见"
+            ],
+            [
+              "天遁待定宫",
+              "—"
+            ]
+          ]
+        },
+        {
+          "title": "门宫生克与伏反吟",
+          "rows": [
+            [
+              "宫",
+              "五行",
+              "门迫",
+              "入墓",
+              "门",
+              "星"
+            ],
+            [
+              "1",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "2",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟、未定"
+            ],
+            [
+              "3",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "4",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "6",
+              "同五行",
+              "未见",
+              "未见",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "7",
+              "同五行",
+              "未见",
+              "未见",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "8",
+              "同五行",
+              "未见",
+              "未见",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "9",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

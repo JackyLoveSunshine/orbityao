@@ -1,0 +1,89 @@
+{
+  "path": "/developer/v1/engines/meihua/studies/ox",
+  "request": {
+    "apiVersion": "v1",
+    "mode": "STUDY",
+    "input": {
+      "day": "癸卯",
+      "direction": "KAN",
+      "branch": "WU"
+    }
+  },
+  "response": {
+    "apiVersion": "v1",
+    "mode": "STUDY",
+    "engine": "meihua",
+    "requestId": "offline-meihua_ox",
+    "tool": "ox",
+    "result": {
+      "sections": [
+        {
+          "title": "独立起卦 · 动用静体",
+          "rows": [
+            [
+              "上卦取数",
+              "8"
+            ],
+            [
+              "下卦取数",
+              "6"
+            ],
+            [
+              "累计",
+              "21"
+            ],
+            [
+              "余数",
+              "3"
+            ],
+            [
+              "动爻加数",
+              "8 + 6 + 7"
+            ],
+            [
+              "动爻",
+              "三爻"
+            ],
+            [
+              "体卦",
+              "坤 · 土"
+            ],
+            [
+              "用卦",
+              "坎 · 水"
+            ],
+            [
+              "体用关系",
+              "体克用"
+            ]
+          ]
+        },
+        {
+          "title": "本互变 · 错综未定",
+          "rows": [
+            [
+              "卦",
+              "名称",
+              "初爻至上爻"
+            ],
+            [
+              "本卦",
+              "地水师",
+              "阴阳阴阴阴阴"
+            ],
+            [
+              "互卦",
+              "未定",
+              "未定"
+            ],
+            [
+              "变卦",
+              "地风升",
+              "阴阳阳阴阴阴"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
