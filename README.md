@@ -1,0 +1,90 @@
+# OrbitYao SDK
+
+[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Developer console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console) · [API reference](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#docs)
+
+Calculate Chinese charts from your **server** and receive structured JSON. Try [the chart website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/) without integrating an API. This repository contains lightweight Python and Node.js clients, TypeScript declarations and HTTP examples. Calculations require the hosted service. No local prediction model, browser key or third-party runtime package is needed.
+
+## First chart in three steps
+
+1. Sign in to OrbitYao, enable developer access and create a **sandbox** key in the console. Check available credits. Keep keys on your server.
+2. Download this repository or clone it, then open its root in Bash. Read the key without putting it in shell history.
+
+```bash
+git clone https://github.com/JackyLoveSunshine/orbityao.git
+cd orbityao
+read -rs -p 'Sandbox key: ' ORBITYAO_SANDBOX_KEY
+echo
+export ORBITYAO_SANDBOX_KEY
+```
+
+3. Choose **one** command. Each sends a real sandbox request. The first two print the engine, request ID and chart field names. Java and curl print the example response.
+
+| Runtime | Command |
+| --- | --- |
+| Python 3.10+ | `PYTHONPATH=sdk/python python3 examples/chart.py` |
+| Node.js 20+ | `node examples/chart.mjs` |
+| Java 17 JDK | `java examples/Chart.java` |
+| curl 7.76+ | `sh examples/chart.sh` |
+
+Run `unset ORBITYAO_SANDBOX_KEY` when finished. Do not paste keys into tickets, frontend code, repositories, URLs or logs. Revoke a leaked key in the console.
+
+## Integrate the client
+
+Copy [orbityao.py](sdk/python/orbityao.py) next to your Python service, or copy [sdk/node](sdk/node) into your Node.js application. No PyPI or npm install is required. Examples below assume the module is on the Python path or that you are using the repository's Node layout.
+
+```python
+from orbityao import OrbitYao
+
+client = OrbitYao()
+reply = client.calculate("qimen", {"local":"2001-03-05T08:00", "zone":"Asia/Shanghai"})
+print(reply["result"]["chart"].keys())
+```
+
+```js
+import { OrbitYao } from './sdk/node/index.mjs'
+const client = new OrbitYao()
+const reply = await client.calculate('meihua', {count:5, branch:'WU'}, 'count')
+console.log(reply.result.sections.length)
+```
+
+For TypeScript use the same ESM import and the supplied [declarations](sdk/node/index.d.mts). See [study.mts](examples/study.mts). Input fields depend on the operation. The declarations do not validate each input schema.
+
+## Six engines, 25 operations
+
+Omit the tool for a chart. For studies pass `tool="stars"` in Python or a third argument in Node. Names are case-sensitive. Each example in the [OpenAPI 3.1 snapshot](openapi/orbityao.json) is also listed in the [example index](EXAMPLES.md).
+
+| Engine | Chart | Study tools |
+| --- | --- | --- |
+| BaZi 四柱八字 | bazi | — |
+| Zi Wei Dou Shu 紫微斗數 | ziwei | stars, fly, software |
+| Qi Men Dun Jia 奇門遁甲 | qimen | qin, cycle |
+| Mei Hua Yi Shu 梅花易數 | meihua | count, tone, knife, ox |
+| Da Liu Ren 大六壬 | liuren | book, clock |
+| Liu Yao 六爻 | liuyao | count, tone, knife, ox, coins, coins2, stalk, castTime |
+
+## Sandbox and production
+
+- Default **sandbox** accepts the exact documented examples only. Use `ORBITYAO_SANDBOX_KEY`. For example, keep the time, zone and sex fields unchanged. Only pass the inner `input` object to the SDK.
+- For **production**, set `ORBITYAO_API_KEY` via a server secret manager. Use `OrbitYao(environment="production")` or `new OrbitYao({environment:'production'})`. Live calculations consume credits. Check the console for your current plan and limits. Never try a production key against sandbox or vice versa.
+- For direct HTTP, POST JSON to the appropriate server URL plus path in the [live spec](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/openapi.json). Use `Authorization: Bearer <key>` and `Content-Type: application/json`. Send the full object with `apiVersion`, `mode` and `input`. Do not send cookies, browser Origin headers or compressed request bodies.
+- Local clock fields use YYYY-MM-DDTHH:mm and an IANA zone such as Asia/Shanghai. Do not append a UTC offset to a local value. For lunar dates, see the second Zi Wei chart example. Use synthetic inputs in support requests.
+
+## Responses and failures
+
+On HTTP 200, read `requestId`, `engine`, `mode` and `result`. CHART includes chart, sections and professional. STUDY includes sections. Do not infer a value from a missing or unknown field. HTTP failures raise OrbitYaoError in both clients. Inspect status, code, request_id / requestId and retry_after / retryAfter when available. Network failures may raise native exceptions.
+
+| HTTP | Action |
+| --- | --- |
+| 400, 404, 405, 413, 415 | Check JSON structure, path, POST method, size and media type. |
+| 401, 403 | Check key environment, revocation and account access. |
+| 422 | Compare inputs with the matching schema and exact sandbox example. |
+| 429 | Respect Retry-After if supplied. Check limits and avoid parallel retries. |
+| 503 or timeout | Check usage before resubmitting. A timeout does not confirm whether a calculation completed. |
+
+Clients do not follow redirects or retry automatically. Python uses a 20-second socket timeout and Node uses a 20-second abort signal.
+
+## Verify offline
+
+Run `python3 -B tests/check.py` and `node tests/check.mjs` from the repository root. Both use simulated transports, including for production URLs. They check all 26 example requests in both environments and selected error handling. They do not verify live availability or chart accuracy.
+
+Report problems via [GitHub Issues](https://github.com/JackyLoveSunshine/orbityao/issues). Include the operation, runtime version, HTTP status and a minimal synthetic example. Remove keys, cookies, personal data and account details.
