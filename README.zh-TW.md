@@ -4,9 +4,16 @@
 
 從伺服器呼叫八字、紫微斗數、奇門遁甲、梅花易數、大六壬及六爻，取得結構化 JSON。排盤由雲端完成。Python 和 Node.js 用戶端不需額外套件，附 TypeScript 型別宣告。
 
+可用於排盤應用、AI 工具整合及研究比對。[用戶端 MIT 授權](sdk/LICENSE) · [用量、隱私與支援](ACCESS.md) · [方案](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans)
+
 ## 免註冊、免金鑰體驗 26 組範例
 
-下載專案後，在根目錄選用 Python 3.10+ 或 Node.js 20+ 執行。無需連網，不扣額度。也可以直接開啟[八字完整結果](samples/bazi.json)。
+首次下載請執行下方 Git 指令，已有專案可直接進入根目錄。選用 Python 3.10+ 或 Node.js 20+ 執行。無需連網，不扣額度。也可以直接開啟[八字完整結果](samples/bazi.json)。
+
+```bash
+git clone https://github.com/JackyLoveSunshine/orbityao.git
+cd orbityao
+```
 
 ```bash
 python3 examples/demo.py --list
@@ -32,10 +39,18 @@ console.log(demo('bazi').response.result.chart)
 
 在專案根目錄執行 Python 片段，或將 JS 片段存成根目錄下的 .mjs 檔。保留 samples 目錄。只接受固定 ID，編輯 JSON 不會重新排盤。以 `python3 -B tests/demo.py` 和 `node tests/demo.mjs` 檢查範例。下方線上沙盒呼叫需要測試金鑰，自訂輸入需正式金鑰。
 
-## 第一次呼叫
+僅 `sdk/` 下的用戶端程式與型別宣告適用 [MIT 授權](sdk/LICENSE)，可商用，複製時保留授權和著作權聲明。範例供本機體驗和整合測試，資料集、介面規格、線上服務和核心演算法不在此授權內。
+
+免費公測僅開放 Free，付費方案僅供預覽。沙盒每日最多 100 次。正式呼叫首次贈送 100 次，每日最多用 20 次，餘額不隨每日上限重置。前 100 名另贈 500 次，分批入帳。兩環境合計每分鐘最多 6 次，受共用容量與安全限制。每日 UTC 零時重置上限。金鑰限單一環境和介面，24 小時有效。[控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)可查餘額和撤銷金鑰。
+
+線上呼叫會傳送輸入與金鑰。網站隱私設定見[首頁](https://orbityao-internal-s.tiboresetradar.workers.dev/zh-hant/)的「回饋與隱私設定」。[公開回報](https://github.com/JackyLoveSunshine/orbityao/issues)請使用模擬資料，勿貼金鑰或個人資料。[使用說明](ACCESS.md)列明現行規則，不代替單獨的 API 商業協議或資料保留政策。
+
+[範例清單](snapshot.json)記錄發布版本與檔案摘要，執行 `python3 -B tests/snapshot.py` 驗證。八字範例中兩行立春分別表示年界和當月起點。奇門中宮四個空值表示不適用，紫微主星為空也可成立，候選和未定值請原樣保留。
+
+## 第一次線上沙盒呼叫
 
 1. 登入網站並開通開發者服務，在控制台建立測試金鑰並查看剩餘額度。
-2. 下載本專案，在根目錄開啟 Bash，輸入以下指令。輸入金鑰時不會顯示字元。
+2. 在專案根目錄開啟 Bash，輸入以下指令。輸入金鑰時不會顯示字元。
 
 ```bash
 read -rs -p 'Sandbox key: ' ORBITYAO_SANDBOX_KEY

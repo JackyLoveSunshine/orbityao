@@ -1,0 +1,114 @@
+{
+  "snapshot": "2026-12-24.1",
+  "publishedOn": "2026-12-24",
+  "sourceCommit": "31c55125f7ae55ba67dce9b694e453b5434915b4",
+  "apiVersion": "v1",
+  "origin": "Fixed sandbox responses for synthetic OpenAPI inputs. Request IDs are offline placeholders.",
+  "openapiSHA256": "660865f04475da50ca5a32ed707b5d3c539d1e401ab5d7675b1c527bdfb5b048",
+  "samples": {
+    "bazi": {
+      "operationId": "bazi_chart",
+      "sha256": "4e63eea9951ee6f01cba84eddc96f25184d88872fcc2172a192fbce48a68474d"
+    },
+    "liuren": {
+      "operationId": "liuren_chart",
+      "sha256": "40f1b04530112be05cbef6a6dd6b7dda611893ecb309ebe7a025ca048526124e"
+    },
+    "liuren_book": {
+      "operationId": "liuren_book",
+      "sha256": "2736c33fbfa93a7ec35078514a336ef300bae256bb6ffbcf7880a64a07d46737"
+    },
+    "liuren_clock": {
+      "operationId": "liuren_clock",
+      "sha256": "4baab5242dded23ab97fa0c86554252fdd454bd2ea1da4f3884f995afe85d77a"
+    },
+    "liuyao": {
+      "operationId": "liuyao_chart",
+      "sha256": "620107edc20553b882e6415f4f38785ab1b0c31b77d2176966158dba19451ef6"
+    },
+    "liuyao_castTime": {
+      "operationId": "liuyao_castTime",
+      "sha256": "86876763c53ed32c713b73d05a0696f2fc3b785849b8a6cf69301f464f6b1b0c"
+    },
+    "liuyao_coins": {
+      "operationId": "liuyao_coins",
+      "sha256": "4c9e933c381137ebd880439d0557fb156a23fd644e59dc0614ec19d1f7f68360"
+    },
+    "liuyao_coins2": {
+      "operationId": "liuyao_coins2",
+      "sha256": "4c490bbdc8baecb2935758a58bef04dcaba11dfdf423d973bbae6aa21af76e8c"
+    },
+    "liuyao_count": {
+      "operationId": "liuyao_count",
+      "sha256": "e12909686d88b7a488e8a716e45f1528f3a48f633c3b15a38780cc7fd6bc7315"
+    },
+    "liuyao_knife": {
+      "operationId": "liuyao_knife",
+      "sha256": "f1a74d64a8c260d8613c542f9dd219388d6fba319d709f55977ae5393abb16cf"
+    },
+    "liuyao_ox": {
+      "operationId": "liuyao_ox",
+      "sha256": "1b431483593fe86e51fb7926f9b7cb378291821ab2aae22c40f46c4c02f168eb"
+    },
+    "liuyao_stalk": {
+      "operationId": "liuyao_stalk",
+      "sha256": "060a0d43232ce66b046649eb3df462a2d8e84f172b7d46ec4b2aef94cdb98f85"
+    },
+    "liuyao_tone": {
+      "operationId": "liuyao_tone",
+      "sha256": "57840b203e7b207622c9039d74b9d7b87c2e38570bac4ad8ffef34ddb098b675"
+    },
+    "meihua": {
+      "operationId": "meihua_chart",
+      "sha256": "41fd3a4c75b766601f32f074243d1e73ce331ae68ce6431a2abacaaf41903045"
+    },
+    "meihua_count": {
+      "operationId": "meihua_count",
+      "sha256": "1122b6d5aaa6203236a14405de428b5d355a6fecea91c13345ed84daaca5b2f3"
+    },
+    "meihua_knife": {
+      "operationId": "meihua_knife",
+      "sha256": "aee390084b46589e4f2c6f18e1f3af5360dde8f5caccc7f872a5508aa8885c7d"
+    },
+    "meihua_ox": {
+      "operationId": "meihua_ox",
+      "sha256": "f2ddd176a45f2e9507775d266dace49b73a309960cb67e1ee40ccbf6e77c088b"
+    },
+    "meihua_tone": {
+      "operationId": "meihua_tone",
+      "sha256": "8b4c30bd358ed460e807625598e9deaf40c51a9a18fbae7921d3ca3c7f8a0aee"
+    },
+    "qimen": {
+      "operationId": "qimen_chart",
+      "sha256": "81be565a5e18d184bc3a7addd0a31dc381a9d51ffc3be60840494a912627ab4e"
+    },
+    "qimen_cycle": {
+      "operationId": "qimen_cycle",
+      "sha256": "1b0b93ea065d37763d3bf6463ed3e1804353dc9ee11c00ea12037d0aff0322eb"
+    },
+    "qimen_qin": {
+      "operationId": "qimen_qin",
+      "sha256": "45f6cff67bbeaf15077202ed0b4ac8d9e65bf3a0e0b171374b3d974b2c06432c"
+    },
+    "ziwei": {
+      "operationId": "ziwei_chart",
+      "sha256": "656f5aff81df8142e8169b25faa2ff95e913e80c33f5de396228e3347a05e8b3"
+    },
+    "ziwei_fly": {
+      "operationId": "ziwei_fly",
+      "sha256": "7a7c0d4c1dfec94004129349a2e72eb1c2f3ebdf44d87f01ab688d61156cba9b"
+    },
+    "ziwei_lunar": {
+      "operationId": "ziwei_chart",
+      "sha256": "096ad3c5730a00defa62863d1db613ade0650559a739ffd4a25751f383f521fe"
+    },
+    "ziwei_software": {
+      "operationId": "ziwei_software",
+      "sha256": "dae717612182bb83638b246054c0264ddd4eee2dcf3a2af02c9a4ebaf7b3892a"
+    },
+    "ziwei_stars": {
+      "operationId": "ziwei_stars",
+      "sha256": "c08d5d935c614fe459a103c270c7b330b4fa3931db0a8b29a9b622631e0aa7fc"
+    }
+  }
+}

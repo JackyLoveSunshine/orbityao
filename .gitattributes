@@ -1,0 +1,2 @@
+samples/*.json text eol=lf
+openapi/orbityao.json text eol=lf

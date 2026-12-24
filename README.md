@@ -4,9 +4,16 @@
 
 Calculate Chinese charts from your **server** and receive structured JSON. Try [the chart website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/) without integrating an API. This repository contains lightweight Python and Node.js clients, TypeScript declarations and HTTP examples. Calculations require the hosted service. No local prediction model, browser key or third-party runtime package is needed.
 
+Build a chart viewer, test an AI integration or compare structured chart data. [MIT client license](sdk/LICENSE) · [Free limits, privacy and support](ACCESS.md) · [Plans](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans)
+
 ## Try all 26 examples offline
 
-Download the repository and open its root. Choose Python 3.10+ or Node.js 20+. No account, key, network or credits are needed after download. Or open [the BaZi JSON](samples/bazi.json) directly.
+Clone once using the commands below. If you already have a checkout, open its root and skip the clone step. Choose Python 3.10+ or Node.js 20+. No account, key, network or credits are needed after download. Or open [the BaZi JSON](samples/bazi.json) directly.
+
+```bash
+git clone https://github.com/JackyLoveSunshine/orbityao.git
+cd orbityao
+```
 
 ```bash
 python3 examples/demo.py --list
@@ -30,16 +37,16 @@ import { demo } from './sdk/node/demo.mjs'
 console.log(demo('bazi').response.result.chart)
 ```
 
-Run the Python snippet from the checkout root or save the JS snippet there as an .mjs file. Keep the samples directory in place. Only fixed IDs work. Editing JSON never recalculates a chart. To check the snapshots run `python3 -B tests/demo.py` and `node tests/demo.mjs`. For live sandbox requests follow the steps below. Custom input requires production access.
+Run the Python snippet from the checkout root or save the JS snippet there as an .mjs file. Keep the samples directory in place. Only fixed IDs work. Editing JSON never recalculates a chart. To verify exact file contents run `python3 -B tests/snapshot.py`. To check the examples run `python3 -B tests/demo.py` and `node tests/demo.mjs`. For live sandbox requests follow the steps below. Custom input requires production access.
 
-## First chart in three steps
+The [MIT license](sdk/LICENSE) covers the client files under `sdk/` only. Include the notice when copying them. The hosted service and sample dataset are separate. [Read the usage and field guide](ACCESS.md) before integration. Free beta includes 100 one-time production credits, up to 20 production calls per day and 100 sandbox calls per day. Paid tiers are previews.
+
+## First live sandbox request
 
 1. Sign in to OrbitYao, enable developer access and create a **sandbox** key in the console. Check available credits. Keep keys on your server.
-2. Download this repository or clone it, then open its root in Bash. Read the key without putting it in shell history.
+2. Open the checkout root in Bash. Read the key without putting it in shell history.
 
 ```bash
-git clone https://github.com/JackyLoveSunshine/orbityao.git
-cd orbityao
 read -rs -p 'Sandbox key: ' ORBITYAO_SANDBOX_KEY
 echo
 export ORBITYAO_SANDBOX_KEY
