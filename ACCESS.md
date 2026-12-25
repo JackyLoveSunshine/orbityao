@@ -10,11 +10,11 @@ The license is scoped to that directory. It does not grant rights to the hosted 
 
 | Goal | What to do | Usage |
 | --- | --- | --- |
-| Build a chart view or prototype an AI tool | Load one of the [26 local pairs](EXAMPLES.md) | No registration, key, network or credits |
+| Build a chart view or prototype an AI tool | Load one of the [34 local pairs](EXAMPLES.md) | No registration, key, network or credits |
 | Check authentication and response parsing | Sign in on the [website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/), enable developer access in the [console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console), choose Sandbox and the exact operation | Fixed inputs only, up to 100 calls per UTC day |
 | Calculate with your own inputs | Create a separate production key for the operation, use the production client and check the balance | 100 welcome credits once, up to 20 calls per UTC day while credits remain |
 
-Both online environments share a maximum of six requests per minute on Free. Daily caps reset at 00:00 UTC. The welcome balance does not refill daily. The first 100 developers are eligible for 500 extra production credits in batches. Check the console for actual credits. Shared capacity and abuse controls may further limit access. Keys are scoped to one environment and operation, expire after 24 hours and can be revoked early.
+Both online environments share a maximum of six requests per minute on Free. Daily caps reset at 00:00 UTC. The welcome balance does not refill daily. The first 100 developers are eligible for 500 extra production credits in batches. Check the console for actual credits. Shared capacity and abuse controls may further limit access. Keys are scoped to one environment and versioned operation, expire after 24 hours and can be revoked early.
 
 Only Free is available during this beta. Paid tiers on the [plans page](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans) are previews. These are current operating limits, not a paid service agreement or a guarantee of future prices, availability or support.
 
@@ -27,6 +27,8 @@ For SDK bugs, [open an issue](https://github.com/JackyLoveSunshine/orbityao/issu
 ## Snapshot history and field guide
 
 [Snapshot 2026-12-24.1](snapshot.json) records the first [published sample set](https://github.com/JackyLoveSunshine/orbityao/commit/31c55125f7ae55ba67dce9b694e453b5434915b4) for API v1. The date refers to publication. Individual calculation timestamps and engine build IDs were not recorded in these public pairs. All inputs are synthetic. The 7 chart and 19 study responses are saved sandbox results with synthetic request IDs. They do not attest to current availability or independently validate the underlying calculations.
+
+The v0.3.0 additions are eight saved synthetic **local release-candidate** v2 responses. The v1 software study and v2 software chart snapshots also correct one display label (官符 to 官府). The other v1 snapshots and the v1 API contract are preserved; they are not a recording of live v2 service after deployment. No core implementation or internal research sources are contained in these samples.
 
 Run `python3 -B tests/snapshot.py` from the checkout root to compare the SHA-256 digests of the specification and every JSON pair against the manifest. This detects local differences, not authenticity. For reproducible tests pin a Git commit. When updating snapshots, review the differences against the sandbox, bump the snapshot identifier and refresh the digests together. Preserve v1 response fields.
 

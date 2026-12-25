@@ -37,8 +37,11 @@ export class OrbitYaoError extends Error {
 export class OrbitYao {
   #key
   #base
-  constructor({environment = 'sandbox'} = {}) {
+  #apiVersion
+  constructor({environment = 'sandbox', apiVersion = 'v1'} = {}) {
     if (!['sandbox', 'production'].includes(environment)) throw new TypeError('Invalid environment')
+    if (!['v1', 'v2'].includes(apiVersion)) throw new TypeError('Invalid API version')
+    this.#apiVersion = apiVersion
     const sandbox = environment === 'sandbox'
     const name = sandbox ? 'ORBITYAO_SANDBOX_KEY' : 'ORBITYAO_API_KEY'
     this.#key = process.env[name]
@@ -46,20 +49,32 @@ export class OrbitYao {
     this.#base = 'https://orbityao-internal-s.tiboresetradar.workers.dev' + (sandbox ? '/sandbox' : '/api')
   }
 
-  async calculate(engine, input, tool = 'chart') {
+  async calculate(engine, input, tool = 'chart', {profile} = {}) {
     if (typeof engine !== 'string' || typeof tool !== 'string' || !input ||
         typeof input !== 'object' || Array.isArray(input)) throw new TypeError('Invalid operation or input')
     const path = paths.get(JSON.stringify([engine, tool]))
     if (!path) throw new TypeError('Unsupported operation')
-    const response = await fetch(this.#base + path, {
+    if (profile !== undefined && (this.#apiVersion !== 'v2' || typeof profile !== 'string' || !profile))
+      throw new TypeError('A non-empty profile requires API v2')
+    const mode = tool === 'chart' ? 'CHART' : 'STUDY'
+    const body = {apiVersion: this.#apiVersion, mode, input, ...(profile === undefined ? {} : {profile})}
+    const response = await fetch(this.#base + path.replace('/v1/', '/' + this.#apiVersion + '/'), {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
       headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + this.#key},
-      body: JSON.stringify({apiVersion:'v1', mode:tool === 'chart' ? 'CHART' : 'STUDY', input})
+      body: JSON.stringify(body)
     })
     let payload
     try { payload = await response.json() } catch (err) { if (!(err instanceof SyntaxError)) throw err }
     if (response.status === 200 && payload?.result && typeof payload.result === 'object' &&
-        !Array.isArray(payload.result)) return payload
+        !Array.isArray(payload.result)) {
+      if (this.#apiVersion === 'v2') {
+        const expected = profile ?? `${engine}.${tool === 'chart' ? 'standard' : tool}.v1`
+        if (payload.apiVersion !== 'v2' || payload.mode !== mode || payload.engine !== engine ||
+            (tool !== 'chart' && payload.tool !== tool) || payload.profile?.id !== expected || payload.profile?.version !== '1')
+          throw new OrbitYaoError(200, 'INVALID_RESPONSE', payload.requestId, null)
+      }
+      return payload
+    }
     throw new OrbitYaoError(response.status, payload?.error?.code || 'INVALID_RESPONSE',
       payload?.requestId, response.headers.get('Retry-After'))
   }

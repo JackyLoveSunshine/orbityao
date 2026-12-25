@@ -104,11 +104,55 @@
     },
     "ziwei_software": {
       "operationId": "ziwei_software",
-      "sha256": "dae717612182bb83638b246054c0264ddd4eee2dcf3a2af02c9a4ebaf7b3892a"
+      "sha256": "93b09309e7adcb9a6a21d3ade93e9f83c76d450ab9d6e431f4029df48516e2bc",
+      "revision": "v0.3.0: corrected a software-study display label (官符 to 官府)."
     },
     "ziwei_stars": {
       "operationId": "ziwei_stars",
       "sha256": "c08d5d935c614fe459a103c270c7b330b4fa3931db0a8b29a9b622631e0aa7fc"
+    }
+  },
+  "apiVersions": [
+    "v1",
+    "v2"
+  ],
+  "v2": {
+    "snapshot": "v0.3.0-incremental.1",
+    "origin": "Fixed synthetic API v2 responses from the local release candidate, including four additional profiles and one corrected software-chart label; request IDs are offline placeholders.",
+    "openapiSHA256": "83ef7e6599beeb7f29eeeafc2596cef4425fbcb8893b6ecddb98e7c656bc094d",
+    "samples": {
+      "bazi_zichu_v2": {
+        "operationId": "bazi_chart_v2",
+        "sha256": "c2eabb98309e38f962466492c937531a51097aa15e7869c7e93d9233dadd016c"
+      },
+      "bazi_common_v2": {
+        "operationId": "bazi_chart_v2",
+        "sha256": "027fb8b1bec5b33114d8eb07d3b0524a139eab0cf97a31ff529cc11af601b1a2"
+      },
+      "ziwei_software_v2": {
+        "operationId": "ziwei_chart_v2",
+        "sha256": "f9f31eebf83b3dd8b5961c96e44058da7cc9fccd85dc1960f7f60d1b4821491c"
+      },
+      "qimen_qin_chart_v2": {
+        "operationId": "qimen_chart_v2",
+        "sha256": "cc949c4a29874a167b351795dda8391630ff05a3d9bbcbad5ab3c7985aab15a2"
+      },
+      "bazi_common_calendar_v2": {
+        "operationId": "bazi_chart_v2",
+        "sha256": "094f20ec9bc161af5acc790102a59159fc2d0b9a224ff87627a9fb1601d9a9c4"
+      },
+      "qimen_zichu_v2": {
+        "operationId": "qimen_chart_v2",
+        "sha256": "176bdaa844782ab13b56269e90023cd73c87a1e39a9c0adfff3c9aec083f753b"
+      },
+      "qimen_common_rotating_v2": {
+        "operationId": "qimen_chart_v2",
+        "sha256": "0f169e40eb38d7e3af8616ff0463497537d4337cb88d3076a7f4176c4190e9ea"
+      },
+      "liuren_branch_depth_v2": {
+        "operationId": "liuren_chart_v2",
+        "sha256": "d5057a8ab841ddce3417bb19ca1afe9375d12f3fb4616e3a955f1cb9970a75aa"
+      }
     }
   }
 }

@@ -30,7 +30,7 @@ with patch.dict(os.environ, {}, clear=True), patch.object(socket, "socket", side
                 assert reply["tool"] == tool
             reply.clear()
             assert demo(key)["response"]["engine"] == engine
-    assert len(set(ids)) == 26 and ids == list_demos()
+    assert len(set(ids)) == 26 and ids == list_demos()[:len(ids)]
     for bad in ("../openapi/orbityao", "unknown", "", None, {}):
         try:
             demo(bad)

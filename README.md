@@ -6,7 +6,7 @@ Calculate Chinese charts from your **server** and receive structured JSON. Try [
 
 Build a chart viewer, test an AI integration or compare structured chart data. [MIT client license](sdk/LICENSE) · [Free limits, privacy and support](ACCESS.md) · [Plans](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans)
 
-## Try all 26 examples offline
+## Try all 34 examples offline
 
 Clone once using the commands below. If you already have a checkout, open its root and skip the clone step. Choose Python 3.10+ or Node.js 20+. No account, key, network or credits are needed after download. Or open [the BaZi JSON](samples/bazi.json) directly.
 
@@ -25,7 +25,7 @@ node examples/demo.mjs --list
 node examples/demo.mjs bazi
 ```
 
-Replace `bazi` with an ID from [the example index](EXAMPLES.md), e.g. `ziwei_lunar` or `liuyao_castTime`. Each file pairs the API path and fixed synthetic request with the full saved sandbox response. Look for 辛巳, 庚寅, 丁卯, 甲辰 in the BaZi chart. Charts include sections and professional tables. Studies return sections. The `offline-` request ID is synthetic.
+Replace `bazi` with an ID from [the example index](EXAMPLES.md), e.g. `ziwei_lunar` or `liuyao_castTime`. Each file pairs the API path and fixed synthetic request with the full saved response. Look for 辛巳, 庚寅, 丁卯, 甲辰 in the BaZi chart. Charts include sections and professional tables. Studies return sections. The `offline-` request ID is synthetic.
 
 ```python
 from sdk.python.orbityao_demo import demo
@@ -84,9 +84,31 @@ console.log(reply.result.sections.length)
 
 For TypeScript use the same ESM import and the supplied [declarations](sdk/node/index.d.mts). See [study.mts](examples/study.mts). Input fields depend on the operation. The declarations do not validate each input schema.
 
-## Six engines, 25 operations
+## Choose a calculation profile (API v2)
 
-Omit the tool for a chart. For studies pass `tool="stars"` in Python or a third argument in Node. Names are case-sensitive. Each example in the [OpenAPI 3.1 snapshot](openapi/orbityao.json) is also listed in the [example index](EXAMPLES.md).
+The client defaults to API v1 and standard calculations. After the v0.3.0 server update is available, create a key for the **v2** operation in the matching environment. A v1 key cannot be reused for a v2 route. Select an explicit profile only when you need a different calculation convention; the returned `profile.id` and `profile.version` identify the selected convention. The same account limits apply.
+
+```python
+from orbityao import OrbitYao
+from orbityao_demo import demo
+pair = demo("bazi_common_v2")
+reply = OrbitYao(api_version="v2").calculate("bazi", pair["request"]["input"], profile=pair["request"]["profile"])
+print(reply["profile"])
+```
+
+```js
+import { OrbitYao } from './sdk/node/index.mjs'
+import { demo } from './sdk/node/demo.mjs'
+const {request} = demo('qimen_qin_chart_v2')
+const reply = await new OrbitYao({apiVersion:'v2'}).calculate('qimen', request.input, 'chart', {profile:request.profile})
+console.log(reply.profile)
+```
+
+These examples use exact sandbox inputs. For arbitrary input use a production key scoped to the v2 operation and `environment="production"` (Python) or `environment:'production'` (Node). Keep keys on your server. See [calculation conventions and offline pairs](EXAMPLES.md); explicit profile IDs and their permitted input shapes are defined in the [v2 contract](openapi/orbityao-v2.json). The eight explicit v2 offline pairs are fixed local release-candidate snapshots, not evidence of live API availability. They require no key or credits for local replay.
+
+## Six engines, 25 operations per API version
+
+Omit the tool for a chart. For studies pass `tool="stars"` in Python or a third argument in Node. Names are case-sensitive. The [v1 OpenAPI](openapi/orbityao.json) and [v2 OpenAPI](openapi/orbityao-v2.json) each describe the same 25 operations. The [example index](EXAMPLES.md) includes 26 v1 offline pairs and eight additional explicit v2 profile pairs. V2 adds a `profile` to the request (optional for standard mode) and response.
 
 | Engine | Chart | Study tools |
 | --- | --- | --- |
@@ -120,6 +142,6 @@ Clients do not follow redirects or retry automatically. Python uses a 20-second 
 
 ## Verify offline
 
-Run `python3 -B tests/check.py` and `node tests/check.mjs` from the repository root. Both use simulated transports, including for production URLs. They check all 26 example requests in both environments and selected error handling. They do not verify live availability or chart accuracy.
+Run `python3 -B tests/check.py` and `node tests/check.mjs` from the repository root. Both use simulated transports, including for production URLs. They check the 26 v1 example requests in both environments and selected error handling. Run `python3 -B tests/profiles.py` and `node tests/profiles.mjs` for the new v2 contract and client behavior. They do not verify live availability or chart accuracy.
 
 Report problems via [GitHub Issues](https://github.com/JackyLoveSunshine/orbityao/issues). Include the operation, runtime version, HTTP status and a minimal synthetic example. Remove keys, cookies, personal data and account details.

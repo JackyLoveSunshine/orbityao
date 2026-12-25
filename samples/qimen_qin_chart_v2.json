@@ -1,0 +1,321 @@
+{
+  "path": "/developer/v2/engines/qimen/calculations",
+  "request": {
+    "apiVersion": "v2",
+    "mode": "CHART",
+    "profile": "qimen.qin-chart.v1",
+    "input": {
+      "local": "2024-03-12T12:00",
+      "zone": "Asia/Shanghai",
+      "table": "A",
+      "month": 2
+    }
+  },
+  "response": {
+    "apiVersion": "v2",
+    "mode": "CHART",
+    "engine": "qimen",
+    "requestId": "offline-qimen_qin_chart_v2",
+    "profile": {
+      "id": "qimen.qin-chart.v1",
+      "version": "1"
+    },
+    "result": {
+      "sections": [
+        {
+          "title": "独立转盘 · 定局",
+          "rows": [
+            [
+              "日时",
+              "乙亥 · 壬午"
+            ],
+            [
+              "符头",
+              "甲戌"
+            ],
+            [
+              "上元符头",
+              "甲子"
+            ],
+            [
+              "节气",
+              "惊蛰"
+            ],
+            [
+              "定局",
+              "阳遁4局 · 下元"
+            ],
+            [
+              "旬首",
+              "甲戌 · 己"
+            ],
+            [
+              "值符",
+              "天禽 · 落8宫 · 实布8宫"
+            ],
+            [
+              "值使",
+              "死门 · 落4宫 · 实布4宫"
+            ],
+            [
+              "月孤",
+              "寅"
+            ],
+            [
+              "天马并列",
+              "未、巳、亥"
+            ],
+            [
+              "天遁结构 A",
+              "未见"
+            ],
+            [
+              "天遁结构 B",
+              "未见"
+            ],
+            [
+              "天遁结构 C",
+              "未见"
+            ]
+          ]
+        },
+        {
+          "title": "独立转盘 · 九宫",
+          "rows": [
+            [
+              "宫",
+              "神",
+              "门",
+              "星",
+              "天盘",
+              "地盘"
+            ],
+            [
+              "1",
+              "九天",
+              "伤门",
+              "天英",
+              "癸",
+              "丁"
+            ],
+            [
+              "2",
+              "勾陈",
+              "开门",
+              "天任",
+              "壬",
+              "丙"
+            ],
+            [
+              "3",
+              "螣蛇",
+              "景门",
+              "天柱",
+              "辛",
+              "乙"
+            ],
+            [
+              "4",
+              "太阴",
+              "死门",
+              "天心",
+              "庚",
+              "戊"
+            ],
+            [
+              "5",
+              "—",
+              "—",
+              "—",
+              "—",
+              "己"
+            ],
+            [
+              "6",
+              "九地",
+              "生门",
+              "天辅",
+              "戊",
+              "庚"
+            ],
+            [
+              "7",
+              "朱雀",
+              "休门",
+              "天冲",
+              "乙",
+              "辛"
+            ],
+            [
+              "8",
+              "直符",
+              "杜门",
+              "天芮、天禽",
+              "丙、己",
+              "壬"
+            ],
+            [
+              "9",
+              "六合",
+              "惊门",
+              "天蓬",
+              "丁",
+              "癸"
+            ]
+          ]
+        }
+      ],
+      "chart": {
+        "dun": "YANG",
+        "ju": 4,
+        "palaces": [
+          {
+            "palace": 1,
+            "earthStem": "DING",
+            "heavenStem": "GUI",
+            "star": "TIANYING",
+            "door": "INJURY",
+            "deity": "JIUTIAN"
+          },
+          {
+            "palace": 2,
+            "earthStem": "BING",
+            "heavenStem": "REN",
+            "star": "TIANREN",
+            "door": "OPEN",
+            "deity": "GOUCHEN"
+          },
+          {
+            "palace": 3,
+            "earthStem": "YI",
+            "heavenStem": "XIN",
+            "star": "TIANZHU",
+            "door": "VIEW",
+            "deity": "TENGSHE"
+          },
+          {
+            "palace": 4,
+            "earthStem": "WU",
+            "heavenStem": "GENG",
+            "star": "TIANXIN",
+            "door": "DEATH",
+            "deity": "TAIYIN"
+          },
+          {
+            "palace": 5,
+            "earthStem": "JI",
+            "heavenStem": null,
+            "star": null,
+            "door": null,
+            "deity": null
+          },
+          {
+            "palace": 6,
+            "earthStem": "GENG",
+            "heavenStem": "WU",
+            "star": "TIANFU",
+            "door": "LIFE",
+            "deity": "JIUDI"
+          },
+          {
+            "palace": 7,
+            "earthStem": "XIN",
+            "heavenStem": "YI",
+            "star": "TIANCHONG",
+            "door": "REST",
+            "deity": "ZHUQUE"
+          },
+          {
+            "palace": 8,
+            "earthStem": "REN",
+            "heavenStem": [
+              {
+                "star": "TIANRUI",
+                "carriedStem": "BING"
+              },
+              {
+                "star": "TIANQIN",
+                "carriedStem": "JI"
+              }
+            ],
+            "star": [
+              {
+                "star": "TIANRUI",
+                "carriedStem": "BING"
+              },
+              {
+                "star": "TIANQIN",
+                "carriedStem": "JI"
+              }
+            ],
+            "door": "BLOCK",
+            "deity": "CHIEF"
+          },
+          {
+            "palace": 9,
+            "earthStem": "GUI",
+            "heavenStem": "DING",
+            "star": "TIANPENG",
+            "door": "SHOCK",
+            "deity": "LIUHE"
+          }
+        ]
+      },
+      "professional": [
+        {
+          "title": "历法与时间",
+          "rows": [
+            [
+              "当地时间",
+              "2024-03-12 12:00"
+            ],
+            [
+              "时区",
+              "Asia/Shanghai"
+            ],
+            [
+              "时差",
+              "+08:00"
+            ],
+            [
+              "世界时",
+              "2024-03-12 04:00:00Z"
+            ],
+            [
+              "排盘时间",
+              "2024-03-12 12:00"
+            ],
+            [
+              "日柱日期",
+              "2024-03-12"
+            ],
+            [
+              "时干日期",
+              "2024-03-12"
+            ]
+          ]
+        },
+        {
+          "title": "节气交接",
+          "rows": [
+            [
+              "节气",
+              "交接时间 UTC",
+              "起盘时刻"
+            ],
+            [
+              "惊蛰",
+              "2024-03-05 02:22:47.253Z",
+              "之后"
+            ],
+            [
+              "春分",
+              "2024-03-20 03:06:25.286Z",
+              "之前"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

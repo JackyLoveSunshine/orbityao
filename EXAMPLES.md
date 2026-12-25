@@ -1,6 +1,6 @@
 # Sandbox inputs · 测试输入 · 測試輸入
 
-Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API specification](openapi/orbityao.json).
+Use the exact input with the SDK. For raw HTTP wrap it as shown in the [v1 API specification](openapi/orbityao.json) or [v2 specification](openapi/orbityao-v2.json).
 
 ## bazi_chart standard
 
@@ -420,3 +420,21 @@ Use the exact input with the SDK. For raw HTTP wrap it as shown in the [API spec
   "zone": "Asia/Shanghai"
 }
 ```
+
+## Explicit API v2 profiles · 明确计算口径 · 明確計算口徑
+
+V2 uses the same operation paths with `/v2/` instead of `/v1/`. The request `profile` is optional for standard calculation and required when selecting another convention. For online sandbox use an exact example and a key scoped to the v2 path after the server update. These eight additional offline pairs are fixed release-candidate outputs.
+
+| Offline ID | Profile ID | Convention · 口径 · 口徑 |
+| --- | --- | --- |
+| [bazi_zichu_v2](samples/bazi_zichu_v2.json) | `bazi.zichu.v1` | Zi-hour day boundary (23:00) · 子初换日 · 子初換日 |
+| [bazi_common_v2](samples/bazi_common_v2.json) | `bazi.common.v1` | Common hidden stems, life palace and minute-based luck; precise solar terms and midnight day boundary · 通行藏干、命宫与分钟起运 · 通行藏干、命宮與分鐘起運 |
+| [ziwei_software_v2](samples/ziwei_software_v2.json) | `ziwei.software.v1` | Software-compatible chart; Gregorian birth and query time, sex; birth year at most 2026, both local UTC offsets +08:00 · 软件兼容版 · 軟體相容版 |
+| [qimen_qin_chart_v2](samples/qimen_qin_chart_v2.json) | `qimen.qin-chart.v1` | Independent rotating chart; explicitly choose table A/B and month ordinal 1–12 · 独立转盘拆补 · 獨立轉盤拆補 |
+
+| [bazi_common_calendar_v2](samples/bazi_common_calendar_v2.json) | `bazi.common-calendar.v1` | Common calendar convention · 通行历法口径 · 通行曆法口徑 |
+| [qimen_zichu_v2](samples/qimen_zichu_v2.json) | `qimen.zichu.v1` | Zi-hour day boundary (23:00) · 子初换日 · 子初換日 |
+| [qimen_common_rotating_v2](samples/qimen_common_rotating_v2.json) | `qimen.common-rotating.v1` | Common rotating chart · 通行转盘 · 通行轉盤 |
+| [liuren_branch_depth_v2](samples/liuren_branch_depth_v2.json) | `liuren.branch-depth.v1` | Branch-depth convention with explicit day stem and branch, hour branch, month general and day/night · 支位涉害口径 · 支位涉害口徑 |
+
+For the complete fixed request and response, open the JSON of the desired pair. The v2 contract also lists standard chart and study examples. No algorithm source or internal research citations are included.

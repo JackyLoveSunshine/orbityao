@@ -9,6 +9,8 @@ _IDS = (
     "meihua_knife", "meihua_ox", "liuren", "liuren_book", "liuren_clock",
     "liuyao", "liuyao_count", "liuyao_tone", "liuyao_knife", "liuyao_ox",
     "liuyao_coins", "liuyao_coins2", "liuyao_stalk", "liuyao_castTime",
+    "bazi_zichu_v2", "bazi_common_v2", "ziwei_software_v2", "qimen_qin_chart_v2",
+    "bazi_common_calendar_v2", "qimen_zichu_v2", "qimen_common_rotating_v2", "liuren_branch_depth_v2",
 )
 
 

@@ -16,11 +16,13 @@ def verified(path, expected):
 
 api = verified(root / "openapi/orbityao.json", manifest["openapiSHA256"])
 files = {p.stem: p for p in (root / "samples").glob("*.json")}
-if len(files) != 26 or files.keys() != manifest["samples"].keys():
+v2 = manifest["v2"]
+api_v2 = verified(root / "openapi/orbityao-v2.json", v2["openapiSHA256"])
+if files.keys() != manifest["samples"].keys() | v2["samples"].keys():
     raise SystemExit("Unexpected sample set")
-for name, path in files.items():
-    entry = manifest["samples"][name]
-    pair = verified(path, entry["sha256"])
-    if api["paths"][pair["path"]]["post"]["operationId"] != entry["operationId"]:
-        raise SystemExit(f"Operation mismatch: {name}")
-print(f"{manifest['snapshot']}: OpenAPI and {len(files)} samples verified")
+for spec, entries in [(api, manifest["samples"]), (api_v2, v2["samples"])]:
+    for name, entry in entries.items():
+        pair = verified(files[name], entry["sha256"])
+        if spec["paths"][pair["path"]]["post"]["operationId"] != entry["operationId"]:
+            raise SystemExit(f"Operation mismatch: {name}")
+print(f"{manifest['snapshot']} and {v2['snapshot']}: both OpenAPI documents and {len(files)} samples verified")

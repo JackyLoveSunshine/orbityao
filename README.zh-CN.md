@@ -6,7 +6,7 @@
 
 可用于排盘应用、AI 工具接入和研究对照。[客户端 MIT 许可](sdk/LICENSE) · [用量、隐私与支持](ACCESS.md) · [套餐](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans)
 
-## 免注册、免密钥体验 26 组样例
+## 免注册、免密钥体验 34 组样例
 
 首次下载请执行下方 Git 命令，已有仓库可直接进入根目录。任选 Python 3.10+ 或 Node.js 20+ 运行。无需联网，不扣额度。也可以直接打开[八字完整结果](samples/bazi.json)。
 
@@ -87,8 +87,30 @@ const reply = await new OrbitYao().calculate('meihua', {count:5, branch:'WU'}, '
 console.log(reply.result.sections.length)
 ```
 
-- 测试环境仅接受[原样示例](EXAMPLES.md)，共 25 个接口、26 组输入，紫微含公历和农历。SDK 只传 input 内的对象。
+- 测试环境仅接受[原样示例](EXAMPLES.md)，每个 API 版本共 25 个接口；v1 有 26 组固定输入，v2 有 34 组固定输入（新增八种口径）。
 - 自定义输入需用正式密钥 `ORBITYAO_API_KEY`，并指定 `OrbitYao(environment="production")` 或 `new OrbitYao({environment:'production'})`。正式调用会消耗额度，限额以控制台为准。
-- 直接用 HTTP 时按 [OpenAPI](openapi/orbityao.json) 中对应的服务器地址和路径发送 POST，使用 Bearer 认证与 JSON，包含 apiVersion、mode、input。不要附带浏览器 Cookie。时间用本地年月日和时分，时区单独填写，例如 Asia/Shanghai。
+- 直接用 HTTP 时按 [v1 OpenAPI](openapi/orbityao.json) 或 [v2 OpenAPI](openapi/orbityao-v2.json) 中对应的服务器地址和路径发送 POST，使用 Bearer 认证与 JSON，包含 apiVersion、mode、input；v2 可选 profile。不要附带浏览器 Cookie。时间用本地年月日和时分，时区单独填写，例如 Asia/Shanghai。
 - 成功时读取 result。主盘有 chart、sections、professional，研习有 sections。保留未知值。异常时查 OrbitYaoError 的 status 和 code。401/403 检查密钥与权限，422 对照输入，429 等待限流解除，503 或超时先核实额度再决定是否重试。客户端不自动重试或跟随跳转。
 - 离线验证运行 `python3 -B tests/check.py` 和 `node tests/check.mjs`，不访问线上。反馈问题仅提供虚构样例、运行环境及错误码，不要提交个人信息。
+
+## API v2 计算口径
+
+SDK 默认使用 v1 及标准口径。v0.3.0 服务上线后，在控制台为相应 v2 接口创建独立密钥；v1 接口密钥不能跨版本使用。返回的 `profile.id` 和 `profile.version` 标识所选口径，标准口径可省略 profile。现有额度及防刷策略继续适用。
+
+```python
+from orbityao import OrbitYao
+from orbityao_demo import demo
+request = demo("bazi_common_v2")["request"]
+reply = OrbitYao(api_version="v2").calculate("bazi", request["input"], profile=request["profile"])
+print(reply["profile"])
+```
+
+```js
+import { OrbitYao } from './sdk/node/index.mjs'
+import { demo } from './sdk/node/demo.mjs'
+const {request} = demo('qimen_qin_chart_v2')
+const reply = await new OrbitYao({apiVersion:'v2'}).calculate('qimen', request.input, 'chart', {profile:request.profile})
+console.log(reply.profile)
+```
+
+以上为精确沙盒输入，自定义输入须使用正式环境相应 v2 接口密钥。八组明确口径离线样例是本地发布候选的固定结果，可直接回放，无需密钥或额度，线上可用性须另行验收。见[口径和样例](EXAMPLES.md)、[v2 接口规范](openapi/orbityao-v2.json)。本地新增口径检查：`python3 -B tests/profiles.py`、`node tests/profiles.mjs`。

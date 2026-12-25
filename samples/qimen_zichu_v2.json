@@ -1,0 +1,393 @@
+{
+  "path": "/developer/v2/engines/qimen/calculations",
+  "request": {
+    "apiVersion": "v2",
+    "mode": "CHART",
+    "profile": "qimen.zichu.v1",
+    "input": {
+      "local": "2024-03-15T23:30",
+      "zone": "Asia/Shanghai"
+    }
+  },
+  "response": {
+    "apiVersion": "v2",
+    "mode": "CHART",
+    "engine": "qimen",
+    "requestId": "offline-qimen_zichu_v2",
+    "profile": {
+      "id": "qimen.zichu.v1",
+      "version": "1"
+    },
+    "result": {
+      "sections": [
+        {
+          "title": "起局信息",
+          "rows": [
+            [
+              "节气",
+              "惊蛰"
+            ],
+            [
+              "三元",
+              "上元"
+            ],
+            [
+              "旬首",
+              "甲子"
+            ],
+            [
+              "值符",
+              "天蓬 · 1宫"
+            ],
+            [
+              "值使",
+              "休门 · 1宫"
+            ]
+          ]
+        }
+      ],
+      "chart": {
+        "dun": "YANG",
+        "ju": 1,
+        "palaces": [
+          {
+            "palace": 1,
+            "earthStem": "WU",
+            "heavenStem": "WU",
+            "star": "TIANPENG",
+            "door": "REST",
+            "deity": "CHIEF"
+          },
+          {
+            "palace": 2,
+            "earthStem": "JI",
+            "heavenStem": [
+              {
+                "star": "TIANQIN",
+                "carriedStem": "REN"
+              },
+              {
+                "star": "TIANRUI",
+                "carriedStem": "JI"
+              }
+            ],
+            "star": [
+              {
+                "star": "TIANQIN",
+                "carriedStem": "REN"
+              },
+              {
+                "star": "TIANRUI",
+                "carriedStem": "JI"
+              }
+            ],
+            "door": "DEATH",
+            "deity": "XUANWU"
+          },
+          {
+            "palace": 3,
+            "earthStem": "GENG",
+            "heavenStem": "GENG",
+            "star": "TIANCHONG",
+            "door": "INJURY",
+            "deity": "TAIYIN"
+          },
+          {
+            "palace": 4,
+            "earthStem": "XIN",
+            "heavenStem": "XIN",
+            "star": "TIANFU",
+            "door": "BLOCK",
+            "deity": "LIUHE"
+          },
+          {
+            "palace": 5,
+            "earthStem": "REN",
+            "heavenStem": null,
+            "star": null,
+            "door": null,
+            "deity": null
+          },
+          {
+            "palace": 6,
+            "earthStem": "GUI",
+            "heavenStem": "GUI",
+            "star": "TIANXIN",
+            "door": "OPEN",
+            "deity": "JIUTIAN"
+          },
+          {
+            "palace": 7,
+            "earthStem": "DING",
+            "heavenStem": "DING",
+            "star": "TIANZHU",
+            "door": "SHOCK",
+            "deity": "JIUDI"
+          },
+          {
+            "palace": 8,
+            "earthStem": "BING",
+            "heavenStem": "BING",
+            "star": "TIANREN",
+            "door": "LIFE",
+            "deity": "TENGSHE"
+          },
+          {
+            "palace": 9,
+            "earthStem": "YI",
+            "heavenStem": "YI",
+            "star": "TIANYING",
+            "door": "VIEW",
+            "deity": "BAIHU"
+          }
+        ]
+      },
+      "professional": [
+        {
+          "title": "九宫逐层对照",
+          "rows": [
+            [
+              "宫位",
+              "神",
+              "门",
+              "星",
+              "天盘",
+              "地盘"
+            ],
+            [
+              "坎1",
+              "值符",
+              "休",
+              "蓬",
+              "戊",
+              "戊"
+            ],
+            [
+              "坤2",
+              "玄武",
+              "死",
+              "禽 · 芮",
+              "壬 · 己",
+              "己"
+            ],
+            [
+              "震3",
+              "太阴",
+              "伤",
+              "冲",
+              "庚",
+              "庚"
+            ],
+            [
+              "巽4",
+              "六合",
+              "杜",
+              "辅",
+              "辛",
+              "辛"
+            ],
+            [
+              "中5",
+              "—",
+              "—",
+              "—",
+              "—",
+              "壬"
+            ],
+            [
+              "乾6",
+              "九天",
+              "开",
+              "心",
+              "癸",
+              "癸"
+            ],
+            [
+              "兑7",
+              "九地",
+              "惊",
+              "柱",
+              "丁",
+              "丁"
+            ],
+            [
+              "艮8",
+              "螣蛇",
+              "生",
+              "任",
+              "丙",
+              "丙"
+            ],
+            [
+              "离9",
+              "白虎",
+              "景",
+              "英",
+              "乙",
+              "乙"
+            ]
+          ]
+        },
+        {
+          "title": "历法与时间",
+          "rows": [
+            [
+              "当地时间",
+              "2024-03-15 23:30"
+            ],
+            [
+              "时区",
+              "Asia/Shanghai"
+            ],
+            [
+              "时差",
+              "+08:00"
+            ],
+            [
+              "世界时",
+              "2024-03-15 15:30:00Z"
+            ],
+            [
+              "排盘时间",
+              "2024-03-15 23:30"
+            ],
+            [
+              "日柱日期",
+              "2024-03-16"
+            ],
+            [
+              "时干日期",
+              "2024-03-16"
+            ]
+          ]
+        },
+        {
+          "title": "节气交接",
+          "rows": [
+            [
+              "节气",
+              "交接时间 UTC",
+              "起盘时刻"
+            ],
+            [
+              "惊蛰",
+              "2024-03-05 02:22:47.253Z",
+              "之后"
+            ],
+            [
+              "春分",
+              "2024-03-20 03:06:25.286Z",
+              "之前"
+            ]
+          ]
+        },
+        {
+          "title": "旬空与格局",
+          "rows": [
+            [
+              "时柱旬空",
+              "戌 · 6宫、亥 · 6宫"
+            ],
+            [
+              "马星",
+              "寅 · 8宫"
+            ],
+            [
+              "天显时格",
+              "命中"
+            ],
+            [
+              "六仪击刑",
+              "未见 · 1宫"
+            ],
+            [
+              "天遁",
+              "未见"
+            ],
+            [
+              "天遁待定宫",
+              "—"
+            ]
+          ]
+        },
+        {
+          "title": "门宫生克与伏反吟",
+          "rows": [
+            [
+              "宫",
+              "五行",
+              "门迫",
+              "入墓",
+              "门",
+              "星"
+            ],
+            [
+              "1",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "2",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟、未定"
+            ],
+            [
+              "3",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "4",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "6",
+              "同五行",
+              "未见",
+              "未定",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "7",
+              "同五行",
+              "未见",
+              "未见",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "8",
+              "同五行",
+              "未见",
+              "未见",
+              "伏吟",
+              "伏吟"
+            ],
+            [
+              "9",
+              "同五行",
+              "未见",
+              "未见",
+              "伏吟",
+              "伏吟"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
