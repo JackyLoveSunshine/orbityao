@@ -6,7 +6,14 @@
 
 [Install locally](INTEGRATION.md#local-package-checks) · [FAQ](INTEGRATION.md#faq) · [Compare two Zi Wei charts](INTEGRATION.md#compare-two-zi-wei-charts)
 
-**SDK 0.4.1 is a local build candidate.** Use this checkout for demos. npm and PyPI availability is unverified.
+**SDK 0.4.1** · Use the source checkout for offline demos.
+
+[npm](https://www.npmjs.com/package/orbityao/v/0.4.1) · [PyPI](https://pypi.org/project/orbityao/0.4.1/)
+
+- Node.js 20+ — `npm install orbityao@0.4.1`
+- Python 3.10+ — `python -m pip install orbityao==0.4.1`
+
+Import the installed packages with `import { OrbitYao } from 'orbityao'` (Node.js) or `from orbityao import OrbitYao` (Python). Examples using relative paths require a source checkout.
 
 [MCP server](mcp/README.md) · Sandbox by default. Live calls require scoped keys. The server is separate from the MIT client packages.
 

@@ -6,7 +6,14 @@
 
 [本地安装](INTEGRATION.md#local-package-checks) · [常见问题](INTEGRATION.md#faq) · [用 Python 对照紫微两种历法](INTEGRATION.md#compare-two-zi-wei-charts)
 
-**SDK 0.4.1 是本地候选版。** npm 和 PyPI 的公开安装尚未核验。下载源码后，运行 `python3 -B -m examples.compare_ziwei` 可离线比对十二宫，运行 `node examples/chart-card.mjs bazi` 可生成八字卡片。
+**SDK 0.4.1** · 下载源码后，运行 `python3 -B -m examples.compare_ziwei` 可离线比对十二宫，运行 `node examples/chart-card.mjs bazi` 可生成八字卡片。
+
+[npm](https://www.npmjs.com/package/orbityao/v/0.4.1) · [PyPI](https://pypi.org/project/orbityao/0.4.1/)
+
+- Node.js 20+ — `npm install orbityao@0.4.1`
+- Python 3.10+ — `python -m pip install orbityao==0.4.1`
+
+安装后可用 `import { OrbitYao } from 'orbityao'`（Node.js）或 `from orbityao import OrbitYao`（Python）导入。使用相对路径的示例需要下载源码。
 
 [MCP 服务（英文）](mcp/README.md) 默认使用沙盒，实时调用需匹配权限的密钥。服务独立于 MIT 客户端包。
 

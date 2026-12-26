@@ -1,8 +1,9 @@
-# OrbitYao SDK 0.4.1 · Release draft
+# OrbitYao SDK 0.4.1
 
-**Local candidate only.** Neither npm nor PyPI publication has been verified.
-Use a source checkout and the [local build instructions](INTEGRATION.md) until
-the registry files have been independently installed and checked.
+[npm](https://www.npmjs.com/package/orbityao/v/0.4.1) · [PyPI](https://pypi.org/project/orbityao/0.4.1/)
+
+- Node.js 20+ — `npm install orbityao@0.4.1`
+- Python 3.10+ — `python -m pip install orbityao==0.4.1`
 
 - Try a [synthetic example](EXAMPLES.md) offline and compare the solar and lunar
   Zi Wei samples with `python3 -B -m examples.compare_ziwei` from the checkout root.
@@ -12,7 +13,7 @@ the registry files have been independently installed and checked.
   Node.js 20+ includes ESM declarations. Python requires 3.10 or later.
   The [MIT notice](sdk/LICENSE) covers the SDK. The hosted service, sample data
   and MCP server are separate.
-- The proposed GitHub checks test examples, client contracts, MCP and local packages.
+- The GitHub checks test examples, client contracts, MCP and local packages.
   They do not publish packages or use service keys. Report problems with synthetic inputs only.
 
 Offline samples replay saved responses. A live sandbox call needs a scoped key and

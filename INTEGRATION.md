@@ -111,10 +111,17 @@ A missing local key fails before HTTP. Never log complete requests, keys or pers
 | 429 RATE_LIMITED | Check quotas and respect Retry-After when provided. |
 | 503 UNAVAILABLE, timeout or client INVALID_RESPONSE | Check usage before retrying. A missing or unexpected reply does not prove that the request was never processed. |
 
+## Install a published client
+
+[npm](https://www.npmjs.com/package/orbityao/v/0.4.1) · [PyPI](https://pypi.org/project/orbityao/0.4.1/)
+
+- Node.js 20+ — `npm install orbityao@0.4.1`
+- Python 3.10+ — `python -m pip install orbityao==0.4.1`
+
+For offline demos, follow the [source guide](README.md#try-all-34-examples-offline).
+
 ## Local package checks
 
-SDK 0.4.1 is a local candidate. Registry installs are unverified. For a quick
-start without build tools, follow the [source guide](README.md#integrate-the-client).
 To test the packages, use Bash from a disposable checkout with Node.js 20+, npm,
 Python 3.10+, pip, venv and setuptools 77+ already available. Choose one block.
 Each installs a local archive into a fresh directory and checks the import without a key.
