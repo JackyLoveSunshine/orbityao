@@ -4,6 +4,10 @@
 
 [執行完整卡片範例、六盤英文字段說明、型別、錯誤處理與本機打包（英文）](INTEGRATION.md)
 
+[本機安裝](INTEGRATION.md#local-package-checks) · [常見問題](INTEGRATION.md#faq) · [用 Python 比對紫微兩種曆法](INTEGRATION.md#compare-two-zi-wei-charts)
+
+**SDK 0.4.1 是本機候選版。** npm 和 PyPI 的公開安裝尚未驗證。下載原始碼後，執行 `python3 -B -m examples.compare_ziwei` 可離線比對十二宮，執行 `node examples/chart-card.mjs bazi` 可產生八字卡片。
+
 [MCP 服務（英文）](mcp/README.md) 預設使用沙盒，實際呼叫需具備對應權限的金鑰。服務獨立於 MIT 用戶端套件。
 
 從伺服器呼叫八字、紫微斗數、奇門遁甲、梅花易數、大六壬及六爻，取得結構化 JSON。排盤由雲端完成。Python 和 Node.js 用戶端不需額外套件，附 TypeScript 型別宣告。
@@ -53,7 +57,7 @@ console.log(demo('bazi').response.result.chart)
 
 ## 第一次線上沙盒呼叫
 
-1. 登入網站並開通開發者服務，在控制台建立測試金鑰並查看剩餘額度。
+1. 註冊或登入，在[控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)開通開發者服務。環境選 **測試**，介面選 **四柱八字 · 主盤**（沒有 v2 後綴）。確認路徑為 `/sandbox/developer/v1/engines/bazi/calculations`，建立一把金鑰並記下「今日測試可用」次數。
 2. 在專案根目錄開啟 Bash，輸入以下指令。輸入金鑰時不會顯示字元。
 
 ```bash
@@ -71,11 +75,15 @@ export ORBITYAO_SANDBOX_KEY
 | JDK 17 | `java examples/Chart.java` |
 | curl 7.76+ | `sh examples/chart.sh` |
 
+成功時應看到 `bazi`、線上請求編號和 `year`、`month`、`day`、`hour` 四個欄位名稱。回控制台核對沙盒用量增加一次，撤銷測試金鑰。沒收到回應時先核對用量再決定是否重試。
+
 使用後執行 `unset ORBITYAO_SANDBOX_KEY`。金鑰只放在伺服器端，不要放進瀏覽器、儲存庫、截圖或日誌。若外洩請立即撤銷。
 
 ## 整合應用程式
 
 將 [Python 模組](sdk/python/orbityao.py) 放在程式旁，或保留 [Node 目錄](sdk/node) 和型別宣告。無需安裝其他同名套件。
+
+下列程式會送出實際請求，每個介面需使用對應金鑰。執行 Python v2 範例時請保留原始碼目錄，設定 `PYTHONPATH=sdk/python`。
 
 ```python
 from orbityao import OrbitYao
@@ -99,7 +107,7 @@ console.log(reply.result.sections.length)
 
 ## API v2 計算口徑
 
-SDK 預設使用 v1 及標準口徑。v0.3.0 服務上線後，在控制台為對應 v2 介面建立獨立金鑰；v1 介面金鑰不能跨版本使用。回傳的 `profile.id` 和 `profile.version` 標識所選口徑，標準口徑可省略 profile。現有額度及防刷策略繼續適用。
+SDK 預設使用 v1 及標準口徑。在控制台為對應 v2 介面建立獨立金鑰；v1 介面金鑰不能跨版本使用。回傳的 `profile.id` 和 `profile.version` 標識所選口徑，標準口徑可省略 profile。現有額度及防刷策略繼續適用。
 
 ```python
 from orbityao import OrbitYao

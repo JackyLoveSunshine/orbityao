@@ -98,7 +98,7 @@ async function dispatch(method, params) {
     phase = 'initializing'
     return {result:{
       protocolVersion:versions.includes(params.protocolVersion) ? params.protocolVersion : versions[0],
-      capabilities:{tools:{}}, serverInfo:{name:'orbityao', version:'0.4.0'}
+      capabilities:{tools:{}}, serverInfo:{name:'orbityao', version:'0.4.1'}
     }}
   }
   if (phase !== 'ready') return failure(-32600, 'Initialize first')

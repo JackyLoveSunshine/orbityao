@@ -4,6 +4,10 @@
 
 [Run a chart card · English field guide · TypeScript · errors · local packages](INTEGRATION.md)
 
+[Install locally](INTEGRATION.md#local-package-checks) · [FAQ](INTEGRATION.md#faq) · [Compare two Zi Wei charts](INTEGRATION.md#compare-two-zi-wei-charts)
+
+**SDK 0.4.1 is a local build candidate.** Use this checkout for demos. npm and PyPI availability is unverified.
+
 [MCP server](mcp/README.md) · Sandbox by default. Live calls require scoped keys. The server is separate from the MIT client packages.
 
 Calculate Chinese charts from your **server** and receive structured JSON. Try [the chart website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/) without integrating an API. This repository contains lightweight Python and Node.js clients, TypeScript declarations and HTTP examples. Calculations require the hosted service. No local prediction model, browser key or third-party runtime package is needed.
@@ -47,7 +51,7 @@ The [MIT license](sdk/LICENSE) covers the client files under `sdk/` only. Includ
 
 ## First live sandbox request
 
-1. Sign in to OrbitYao, enable developer access and create a **sandbox** key in the console. Check available credits. Keep keys on your server.
+1. Register or sign in, then enable developer access in the [console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console). Choose **Sandbox** and **BaZi · Chart** (v1, no v2 suffix). Confirm the path is `/sandbox/developer/v1/engines/bazi/calculations`. Create one key and note the remaining sandbox quota.
 2. Open the checkout root in Bash. Read the key without putting it in shell history.
 
 ```bash
@@ -65,11 +69,15 @@ export ORBITYAO_SANDBOX_KEY
 | Java 17 JDK | `java examples/Chart.java` |
 | curl 7.76+ | `sh examples/chart.sh` |
 
+Expect `bazi`, a live request ID and the chart fields `year`, `month`, `day`, `hour`. Check the console for one sandbox use, then revoke the test key. If the response is missing, check usage before retrying.
+
 Run `unset ORBITYAO_SANDBOX_KEY` when finished. Do not paste keys into tickets, frontend code, repositories, URLs or logs. Revoke a leaked key in the console.
 
 ## Integrate the client
 
 Copy [orbityao.py](sdk/python/orbityao.py) next to your Python service, or copy [sdk/node](sdk/node) into your Node.js application. No PyPI or npm install is required. Examples below assume the module is on the Python path or that you are using the repository's Node layout.
+
+These snippets send live requests. Each needs a separate key for the matching operation. For the Python v2 demo use the checkout with `PYTHONPATH=sdk/python`.
 
 ```python
 from orbityao import OrbitYao
@@ -90,7 +98,7 @@ For TypeScript use the same ESM import and the supplied [declarations](sdk/node/
 
 ## Choose a calculation profile (API v2)
 
-The client defaults to API v1 and standard calculations. After the v0.3.0 server update is available, create a key for the **v2** operation in the matching environment. A v1 key cannot be reused for a v2 route. Select an explicit profile only when you need a different calculation convention; the returned `profile.id` and `profile.version` identify the selected convention. The same account limits apply.
+The client defaults to API v1 and standard calculations. Create a key for the **v2** operation in the matching environment. A v1 key cannot be reused for a v2 route. Select an explicit profile only when you need a different calculation convention; the returned `profile.id` and `profile.version` identify the selected convention. The same account limits apply.
 
 ```python
 from orbityao import OrbitYao

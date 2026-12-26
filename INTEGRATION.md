@@ -31,6 +31,26 @@ The card never switches to production. Custom inputs require a production key, t
 matching operation and available credits. See [access and limits](ACCESS.md).
 For Python use the [live chart script](examples/chart.py) with PYTHONPATH=sdk/python or [offline loader](examples/demo.py).
 
+## Compare two Zi Wei charts
+
+A calendar switcher can keep the same chart view for both kinds of input. Run
+[this Python 3.10+ example](examples/compare_ziwei.py) from the checkout root.
+
+```sh
+python3 -B -m examples.compare_ziwei
+```
+
+```text
+12 matching palaces (offline) | No main stars: WEI, YOU
+```
+
+The example reads [Gregorian](samples/ziwei.json) and [lunar](samples/ziwei_lunar.json)
+snapshots, checks the life palace, body palace and bureau, then matches palaces by
+branch even if their order differs. A repeated or missing branch or a differing
+palace fails the comparison. An empty list of main stars is valid. Keep the time
+tables separate because they depend on the input format. This checks one saved
+pair without converting dates or contacting the service.
+
 ## Reading a successful response
 
 Read the envelope's apiVersion, engine and mode first. In v2, profile.id and
@@ -93,17 +113,53 @@ A missing local key fails before HTTP. Never log complete requests, keys or pers
 
 ## Local package checks
 
-The proposed package names are for local builds only. No registry availability is assumed.
-Use an expendable copy of sdk/ and an isolated build environment with setuptools 77+
-already installed. Build tools are not runtime dependencies.
+SDK 0.4.1 is a local candidate. Registry installs are unverified. For a quick
+start without build tools, follow the [source guide](README.md#integrate-the-client).
+To test the packages, use Bash from a disposable checkout with Node.js 20+, npm,
+Python 3.10+, pip, venv and setuptools 77+ already available. Choose one block.
+Each installs a local archive into a fresh directory and checks the import without a key.
 
-```sh
-npm pack ./sdk --offline --ignore-scripts
-python3 -m pip wheel ./sdk --no-index --no-build-isolation --no-deps
+```bash
+(
+  set -eu
+  work=$(mktemp -d)
+  npm pack ./sdk --offline --ignore-scripts --pack-destination "$work"
+  cd "$work"
+  npm install --offline --ignore-scripts --no-audit --no-fund ./orbityao-0.4.1.tgz
+  node --input-type=module -e "import {OrbitYao} from 'orbityao'; console.log(OrbitYao.name)"
+)
 ```
 
-Install the resulting local files in a separate empty consumer directory and virtual
-environment using npm install --offline --ignore-scripts with the .tgz path or
-python3 -m pip install --no-index --no-deps with the wheel path. See the
-[package README](sdk/README.md) for imports. The MIT packages exclude the demo
-loaders, snapshot data, OpenAPI documents and hosted calculation engines.
+```bash
+(
+  set -eu
+  work=$(mktemp -d)
+  python3 -m pip wheel ./sdk --no-index --no-build-isolation --no-deps -w "$work"
+  cd "$work"
+  python3 -m venv env
+  env/bin/python -m pip install --no-index --no-deps ./orbityao-0.4.1-*.whl
+  env/bin/python -I -c "from orbityao import OrbitYao; print(OrbitYao.__name__)"
+)
+```
+
+Expect `OrbitYao` in either case. The [package README](sdk/README.md) shows how
+to send a live request using an installed client.
+
+## FAQ
+
+**Why can't I import the demo after installation?** Both MIT packages contain the
+live client only. Use the checkout for snapshots, demo loaders, OpenAPI and the
+[local MCP server](mcp/README.md).
+
+**Can my frontend call the SDK directly?** Keep keys and calls on your server.
+Send only the chart fields your view needs to the browser.
+
+**Why does the offline result stay the same?** The demos replay saved responses.
+Sandbox accepts exact examples. For custom inputs, review [production access and limits](ACCESS.md).
+
+**Why does a working BaZi key fail for another example?** A key is scoped to an
+environment and one versioned operation. Check the version and operation before
+using a different engine or study. See [errors](#errors) for status codes.
+
+**Should I retry after a timeout?** Check usage in the console first. A request
+may have completed. Avoid automatic retries and keep secrets out of support reports.

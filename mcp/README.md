@@ -2,6 +2,19 @@
 
 This local server connects an MCP host to six chart operations using the existing [Node client](../sdk/node/index.mjs). It speaks newline-delimited JSON-RPC over standard input and output. It opens no listening port. Node.js 20+ and a checkout of this repository are sufficient. Keep the sibling `sdk/` and `openapi/` directories in place. No package installation is needed.
 
+## Generate a local configuration
+
+From the checkout root, run **one** command for your host.
+
+```sh
+node mcp/config.mjs          # JSON with mcpServers
+node mcp/config.mjs --codex  # Codex TOML
+```
+
+The command prints the absolute paths of your current Node executable and the server. It does not start a server, read keys or change settings. Keep local paths private. Merge the printed entry into your host's local MCP configuration without overwriting other entries. Restart the host and check for the six tools below. You can discover them without credentials. If your checkout or Node installation moves, regenerate the entry.
+
+Keep approval required for each call. Leave automatic approval and automatic retries off. For a sandbox request, follow the secret injection steps below. If your host cannot isolate the secret, stop at discovery.
+
 ## Try it without a key
 
 From the repository root:
@@ -12,24 +25,13 @@ node mcp/tests/check.mjs
 
 This launches the actual server with synthetic credentials and intercepts HTTP locally. It exercises the host protocol and SDK without any live calls or credits. For offline chart data, use `node examples/demo.mjs bazi`. Starting the ordinary server lets you discover the tools without a key, but it does not calculate charts offline.
 
+For an optional real-host test on macOS/Linux with Python 3 and a locally installed Codex CLI, run `python3 -B mcp/tests/host.py`. This uses the experimental Codex app-server interface (tested with 0.180.0-alpha.5.1), temporary settings and no model turn. It checks all six tools with no key, then compares six locally intercepted results with the stored v1 responses. It tests neither interactive approval prompts nor live authentication.
+
 ## Connect a host
 
 1. Enable developer access and obtain a **sandbox** key for the precise chart operation and API version in the [developer console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console). A single key does not unlock all six operations.
 2. Use your host's secret facility to inject **only** `ORBITYAO_SANDBOX_KEY` into the server process. Never put the key in a prompt, tool request, command argument, log or committed configuration. Restart the process after rotating the key.
-3. Register a local stdio command. In hosts using the following format, replace the example absolute path with your checkout path. Other hosts may use different configuration keys.
-
-```json
-{
-  "mcpServers": {
-    "orbityao": {
-      "command": "node",
-      "args": ["/absolute/path/to/orbityao/mcp/server.mjs"]
-    }
-  }
-}
-```
-
-4. Enable approval before tool calls. For a v1 BaZi sandbox key, ask the host to call `orbityao_bazi` **once** with exactly these arguments, taken from [the synthetic BaZi example](../samples/bazi.json):
+3. Enable approval before tool calls. For a v1 BaZi sandbox key, ask the host to call `orbityao_bazi` **once** with exactly these arguments, taken from [the synthetic BaZi example](../samples/bazi.json):
 
 ```json
 {
