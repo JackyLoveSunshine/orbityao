@@ -2,6 +2,10 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [在线排盘](https://orbityao-internal-s.tiboresetradar.workers.dev/) · [开发者控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)
 
+[运行完整卡片示例、六盘英文字段说明、类型、错误处理与本地打包（英文）](INTEGRATION.md)
+
+[MCP 服务（英文）](mcp/README.md) 默认使用沙盒，实时调用需匹配权限的密钥。服务独立于 MIT 客户端包。
+
 从你的服务端调用八字、紫微斗数、奇门遁甲、梅花易数、大六壬、六爻，获取结构化 JSON。计算由云端完成。Python 和 Node.js 客户端均无第三方运行依赖，包含 TypeScript 类型声明。
 
 可用于排盘应用、AI 工具接入和研究对照。[客户端 MIT 许可](sdk/LICENSE) · [用量、隐私与支持](ACCESS.md) · [套餐](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans)

@@ -1,0 +1,14 @@
+{
+  "name": "orbityao",
+  "version": "0.4.0",
+  "description": "Server-side chart API client for six traditional Chinese chart systems",
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "files": ["node/index.mjs", "node/index.d.mts"],
+  "types": "./node/index.d.mts",
+  "exports": {
+    ".": {"types": "./node/index.d.mts", "import": "./node/index.mjs"}
+  },
+  "homepage": "https://github.com/JackyLoveSunshine/orbityao"
+}

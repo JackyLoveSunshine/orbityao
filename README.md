@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Developer console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console) · [API reference](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#docs)
 
+[Run a chart card · English field guide · TypeScript · errors · local packages](INTEGRATION.md)
+
+[MCP server](mcp/README.md) · Sandbox by default. Live calls require scoped keys. The server is separate from the MIT client packages.
+
 Calculate Chinese charts from your **server** and receive structured JSON. Try [the chart website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/) without integrating an API. This repository contains lightweight Python and Node.js clients, TypeScript declarations and HTTP examples. Calculations require the hosted service. No local prediction model, browser key or third-party runtime package is needed.
 
 Build a chart viewer, test an AI integration or compare structured chart data. [MIT client license](sdk/LICENSE) · [Free limits, privacy and support](ACCESS.md) · [Plans](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans)

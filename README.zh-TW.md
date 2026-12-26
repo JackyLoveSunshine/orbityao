@@ -2,6 +2,10 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [線上排盤](https://orbityao-internal-s.tiboresetradar.workers.dev/zh-hant/) · [開發者控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)
 
+[執行完整卡片範例、六盤英文字段說明、型別、錯誤處理與本機打包（英文）](INTEGRATION.md)
+
+[MCP 服務（英文）](mcp/README.md) 預設使用沙盒，實際呼叫需具備對應權限的金鑰。服務獨立於 MIT 用戶端套件。
+
 從伺服器呼叫八字、紫微斗數、奇門遁甲、梅花易數、大六壬及六爻，取得結構化 JSON。排盤由雲端完成。Python 和 Node.js 用戶端不需額外套件，附 TypeScript 型別宣告。
 
 可用於排盤應用、AI 工具整合及研究比對。[用戶端 MIT 授權](sdk/LICENSE) · [用量、隱私與支援](ACCESS.md) · [方案](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#plans)

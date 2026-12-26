@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orbityao"
+version = "0.4.0"
+description = "Server-side chart API client for six traditional Chinese chart systems"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+
+[project.urls]
+Homepage = "https://github.com/JackyLoveSunshine/orbityao"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+py-modules = ["orbityao"]
