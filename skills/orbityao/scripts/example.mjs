@@ -24,7 +24,11 @@ try {
   if (createHash('sha256').update(bytes).digest('hex') !== hashes[id]) throw Error()
   const pair = JSON.parse(bytes)
   const {request, response} = pair
-  const data = full ? pair : {request, chart:response.result.chart}
+  const {chart, sections, professional} = response.result
+  const data = full ? pair : {
+    request, chart, requestId:response.requestId, profile:response.profile ?? null,
+    tables:{sections:sections.map(t=>t.title), professional:professional.map(t=>t.title)}
+  }
   console.log(JSON.stringify({source:'offline · OrbitYao SDK v0.4.1', id, ...data}, null, 2))
 } catch {
   console.error('Missing or changed sample. Supply an unmodified OrbitYao SDK v0.4.1 checkout.')

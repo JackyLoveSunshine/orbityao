@@ -2,43 +2,43 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Developer console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console) · [API reference](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#docs)
 
-## AI assistants · OrbitYao Skill
+## [OrbitYao Skill v0.1.0](skills/orbityao/SKILL.md) · Chinese charts in your AI assistant
 
-Use [the official Skill](skills/orbityao/SKILL.md) for BaZi, Zi Wei Dou Shu, Qi Men Dun Jia, Mei Hua Yi Shu, Da Liu Ren and Liu Yao. Clone this repository once. Node.js 20+ reads 15 fixed chart examples offline without an account or key. The npm and PyPI packages alone do not include the Skill.
+Try the fixed BaZi example below. No account, key or installation needed to read it. For your own chart without API setup, use the [website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/).
+
+| Year | Month | Day | Hour |
+| :---: | :---: | :---: | :---: |
+| 辛巳 | 庚寅 | **丁卯** | 甲辰 |
+
+The day stem is 丁. Ask “Why are there two sets of twelve stages?” The first table distinguishes stems. The second groups them by element. [Compare both readings](ACCESS.md#two-bazi-stage-tables).
+
+Run 15 fixed chart examples from the source checkout with Node.js 20+. Supports BaZi, Zi Wei Dou Shu, Qi Men Dun Jia, Mei Hua Yi Shu, Da Liu Ren and Liu Yao. The other 19 SDK examples are study operations. The npm and PyPI client packages do not install this Skill.
 
 ```sh
-git clone https://github.com/JackyLoveSunshine/orbityao.git
+git clone --depth 1 --branch skill-v0.1.0 https://github.com/JackyLoveSunshine/orbityao.git
 cd orbityao
-node skills/orbityao/scripts/example.mjs --list
 node skills/orbityao/scripts/example.mjs bazi
+node skills/orbityao/scripts/example.mjs --list
 ```
 
-**辛巳 · 庚寅 · 丁卯 · 甲辰**
-
-From the repository root, pick one project install below. Restart your assistant here and try `Show the offline BaZi example and explain the four pillars.`
-
-**Codex · macOS / Linux · `$orbityao`**
+**Install in this checkout · choose one**
 
 ```sh
-mkdir -p .agents/skills
-test ! -e .agents/skills/orbityao && cp -R skills/orbityao .agents/skills/
+node skills/install.mjs codex
+node skills/install.mjs claude
 ```
 
-**Claude Code · macOS / Linux · `/orbityao`**
+Reopen this project in your assistant. Ask “Show the offline Liu Yao example and its moving lines.” Expect lines 3 and 4. If needed invoke explicitly with Codex `$orbityao` or Claude Code `/orbityao`.
 
-```sh
-mkdir -p .claude/skills
-test ! -e .claude/skills/orbityao && cp -R skills/orbityao .claude/skills/
-```
+| Mode | Inputs | Access and Free beta quota |
+| --- | --- | --- |
+| Offline | Fixed charts | No API traffic or credits. Your AI host may use its own network. |
+| Sandbox | Fixed requests | Network + scoped key, up to 100/day |
+| Production | Your inputs | Network + scoped key, up to 20/day while credits remain |
 
-For your own inputs, configure [MCP](mcp/README.md) separately. Sandbox accepts fixed examples only. Production sends chart inputs to OrbitYao and may consume credits. Use a scoped key through secure host settings and confirm each call. Never paste keys into chat.
+Real inputs go to OrbitYao. Use [MCP setup](mcp/README.md) and confirm each call. Keep keys out of chat. The one-time 100 welcome credits do not refill daily. Both online modes share 6 requests/minute. Keys expire after 24 hours. [Limits and data handling](ACCESS.md)
 
-The copy commands skip existing installs. After updating, compare your installed copy with the source before replacing it. To see the complete stored response, append `--full`. For another project, supply the checkout root after the ID.
-
-```sh
-node skills/orbityao/scripts/example.mjs ziwei_lunar --full
-node tests/skill.mjs
-```
+[Install, update, Windows and cross-project use](SKILL-GUIDE.md) · [Skill MIT](skills/orbityao/LICENSE)
 
 ## SDK
 
@@ -94,7 +94,7 @@ console.log(demo('bazi').response.result.chart)
 
 Run the Python snippet from the checkout root or save the JS snippet there as an .mjs file. Keep the samples directory in place. Only fixed IDs work. Editing JSON never recalculates a chart. To verify exact file contents run `python3 -B tests/snapshot.py`. To check the examples run `python3 -B tests/demo.py` and `node tests/demo.mjs`. For live sandbox requests follow the steps below. Custom input requires production access.
 
-The [MIT license](sdk/LICENSE) covers the client files under `sdk/` only. Include the notice when copying them. The hosted service and sample dataset are separate. [Read the usage and field guide](ACCESS.md) before integration. Free beta includes 100 one-time production credits, up to 20 production calls per day and 100 sandbox calls per day. Paid tiers are previews.
+The [SDK MIT license](sdk/LICENSE) covers client files under `sdk/`. The [Skill MIT license](skills/orbityao/LICENSE) separately covers `skills/orbityao/`. Include the notice when copying them. The hosted service and sample dataset are separate. [Read the usage and field guide](ACCESS.md) before integration. Free beta includes 100 one-time production credits, up to 20 production calls per day and 100 sandbox calls per day. Paid tiers are previews.
 
 ## First live sandbox request
 

@@ -3,9 +3,15 @@ name: orbityao
 description: Use for OrbitYao chart requests, offline demos and calculation comparisons in BaZi 四柱八字, Zi Wei Dou Shu 紫微斗数/紫微斗數, Qi Men 奇门遁甲/奇門遁甲, Mei Hua 梅花易数/梅花易數, Da Liu Ren 大六壬 and Liu Yao 六爻. Covers objective charts, not predictions or unrelated date conversions.
 ---
 
-# OrbitYao
+# OrbitYao · Skill 0.1.0
 
 Answer in the user's language. Produce a chart, a clearly labelled example, or a precise explanation of what is still needed. Never invent chart data, predict outcomes, or infer personal traits.
+
+## First reply
+
+Follow the user's explicit language and script, including 繁體中文. For an example go straight to the fixed offline chart. For a personal chart or unclear intent, **before requesting any details**, explain the relevant access options and check the available tool descriptions. Offline examples are free and fixed. Sandbox needs a connection, scoped key and quota for fixed inputs. Personal inputs require a production connection, matching key, available credits and confirmation. Never claim a key is configured from tool discovery alone.
+
+If production is missing or readiness is unknown, offer an offline example, the website for self-service, or an unsent draft. Do not solicit birth data until the user chooses a draft or a configured live route. For an explicit draft use supplied details only, label assumptions, ask only for missing required fields and stop before calling. For a request to explain existing output, no setup is needed.
 
 ## Choose a route
 
@@ -23,6 +29,8 @@ Answer in the user's language. Produce a chart, a clearly labelled example, or a
 | Four lessons 四课三传 | orbityao_liuren | dayGanzhi, hourBranch, monthGeneralBranch | lessons then transmissions in order |
 | Six cast lines 六爻 | orbityao_liuyao | rawLinesBottomUp | original, movingLines, changed if present |
 
+Never treat lunar dates as civil BaZi inputs. For Liu Yao, require six values 6–9, show the normalized bottom-first array even in drafts, and reverse an explicit top-first order exactly once. Keep distinct 伏神 tables separate. Mei Hua here uses time. The SDK offers separate STUDY operations, including count-based examples. Never promise an arbitrary pair of numbers will work. For Da Liu Ren distinguish 月将 from 月支 and never infer them from a timestamp.
+
 For any custom input or comparison read [input rules](references/inputs.md). Keep the user's chosen convention. Do not silently convert calendars or invent missing data.
 
 ## Offline
@@ -30,6 +38,12 @@ For any custom input or comparison read [input rules](references/inputs.md). Kee
 Resolve scripts relative to this SKILL.md. Use Node 20+ and a local public OrbitYao SDK v0.4.1 checkout. The reader finds samples in this repository, including project installs under .agents/skills or .claude/skills. For an install in another project, pass the OrbitYao checkout root as the second argument, quoted separately. Ask for its location if missing. Never download or run external code automatically.
 
 Run `node scripts/example.mjs --list` to see IDs. Run `node scripts/example.mjs bazi` replacing bazi with a listed ID. For a complete pair including sections and professional tables append `--full` as the last argument. Use only the stored request for sandbox. Label examples as fixed offline data, never a fresh calculation. If verification fails, stop and request a clean SDK checkout.
+
+## Result fidelity
+
+- Separate the fixed input, chart facts and general vocabulary. Use [field notes](references/fields.md) for table interpretation. Begin with a compact chart, label it as a summary, identify the example, API version and any explicit profile. Use the actual returned profile for online calls.
+- On “complete”, read the full pair. Include all section and professional table titles, table counts, input and offline request ID, then the requested rows. Provide a local full JSON command for the exact ID. Never call a partial display complete. If all rows are requested, render all or explicitly split the output without dropping a table. Do not publish personal inputs or live identifiers.
+- For BaZi 十二运 always show both available conventions together. 四柱详盘 uses each heavenly stem separately. 十二运 · 分组口径 groups by element. Within each table 日干 compares the day stem with all four branches and 本柱自坐 uses each pillar’s own stem. Never discard one as contradictory or average the two.
 
 ## Online via MCP
 

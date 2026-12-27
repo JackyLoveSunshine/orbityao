@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import {mkdtempSync,readFileSync,rmSync,writeFileSync,symlinkSync,existsSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+const root=fileURLToPath(new URL('../',import.meta.url))
+const dir=mkdtempSync(join(tmpdir(),'oy path '))
+const run=(...args)=>spawnSync(process.execPath,args,{cwd:dir,env:{},encoding:'utf8'})
+const install=(...args)=>run(join(root,'skills/install.mjs'),...args)
+try{
+  assert.equal(install('other').status,1)
+  for(const [host,parent] of [['codex','.agents'],['claude','.claude']]){
+    assert.equal(install(host,dir).status,0)
+    const again=install(host)
+    assert.equal(again.status,0)
+    assert.match(again.stdout,/Already installed/)
+    const skill=join(dir,parent,'skills/orbityao')
+    const reader=join(skill,'scripts/example.mjs')
+    assert.equal(run(reader,'bazi').status,2)
+    const card=JSON.parse(run(reader,'bazi',root).stdout)
+    assert.equal(card.chart.day,'丁卯')
+    assert.equal(card.tables.professional.length,11)
+    const existing=join(skill,'SKILL.md')
+    writeFileSync(existing,'local edit')
+    assert.equal(install(host).status,2)
+    assert.equal(readFileSync(existing,'utf8'),'local edit')
+  }
+  const linkProject=mkdtempSync(join(dir,'links'))
+  symlinkSync(dir,join(linkProject,'.agents'),'junction')
+  assert.equal(install('codex',linkProject).status,1)
+  assert.equal(existsSync(join(dir,'skills')),false)
+}finally{rmSync(dir,{recursive:true,force:true})}
+const {sections,professional}=JSON.parse(readFileSync(join(root,'samples/bazi.json'))).response.result
+assert.deepEqual(sections.find(t=>t.title==='四柱详盘').rows.slice(-2),[
+  ['日干十二运','帝旺','死','病','衰'],['本柱自坐','死','绝','病','衰']])
+assert.deepEqual(professional.find(t=>t.title==='十二运 · 分组口径').rows,[
+  ['柱位','日干十二运','本柱自坐'],['年柱','临官','长生'],['月柱','长生','绝'],
+  ['日柱','沐浴','沐浴'],['时柱','冠带','衰']])
+console.log('PASS installer, existing copies, paths, links, summary and both BaZi tables')

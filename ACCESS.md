@@ -40,3 +40,26 @@ Run `python3 -B tests/snapshot.py` from the checkout root to compare the SHA-256
 | 奇门 / 中宫 | Qi Men center palace (5). Its four nulls for heaven stem, star, door and deity are inapplicable here. Preserve the earth stem. |
 | 紫微 / 主星 | Zi Wei principal stars. An empty stars array can be valid even with auxiliary stars elsewhere in the tables. |
 | 候选 / 未定 / UNKNOWN | Candidate or unresolved. Preserve alternatives and uncertainty. Do not convert an absent or unresolved value to zero or false. |
+
+## Skill distribution
+
+The [Skill license](skills/orbityao/LICENSE) applies only to files under `skills/orbityao/`. Commercial integration, modification and redistribution of those files are permitted under MIT with the copyright and permission notice retained. The separate SDK license remains unchanged. Neither grant covers the sample dataset, OpenAPI documents, MCP server, hosted algorithms, brand rights, service access or commercial service commitments. [Installation and version guide](SKILL-GUIDE.md).
+
+## Before sending personal data
+
+The offline reader opens local files. An AI host can still process prompts and tool output under its own policies. Use synthetic data for evaluation. For a personal chart, confirm the fields and destination first. Do not include names, contact details or unrelated data. Online requests go to OrbitYao over HTTPS for authentication, risk checks, quota accounting and chart calculation. Sandbox is online too.
+
+Operational records include key hashes and scope, usage references, quota and outcome data. Expiry or revocation of a key does not erase those records. This beta does not promise a deletion interval for API data, automatic deletion of all request data, or a service-level commitment. Website analytics settings do not establish API retention. For a data-handling or deletion enquiry, use the website's Feedback control with a general question only. Never post identifiers or personal inputs in public issues. If a specific retention period or commercial agreement is required, resolve those terms before sending personal data. This Skill has no subscription checkout or automatic paid upgrade.
+
+## Two BaZi stage tables
+
+[Fixed example](samples/bazi.json) · 辛巳 / 庚寅 / 丁卯 / 甲辰
+
+| Convention | Reference | Year | Month | Day | Hour |
+| --- | --- | --- | --- | --- | --- |
+| Individual stem 逐干 | Day stem 日干 | 帝旺 | 死 | 病 | 衰 |
+| Element group 五行分组 | Day stem 日干 | 临官 | 长生 | 沐浴 | 冠带 |
+| Individual stem 逐干 | Own stem 本柱自坐 | 死 | 绝 | 病 | 衰 |
+| Element group 五行分组 | Own stem 本柱自坐 | 长生 | 绝 | 沐浴 | 衰 |
+
+四柱详盘 distinguishes stems individually. 十二运 · 分组口径 groups them by element. 日干 compares the same day stem against each branch. 本柱自坐 uses the stem of each column. Keep both tables in this one response. They are not two different API profiles.

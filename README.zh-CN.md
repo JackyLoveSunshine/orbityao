@@ -2,43 +2,43 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [在线排盘](https://orbityao-internal-s.tiboresetradar.workers.dev/) · [开发者控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)
 
-## AI 助手 · OrbitYao 官方 Skill
+## [OrbitYao Skill v0.1.0](skills/orbityao/SKILL.md) · 用 AI 助手看六种排盘
 
-[官方 Skill](skills/orbityao/SKILL.md) 支持八字、紫微斗数、奇门遁甲、梅花易数、大六壬和六爻。下载本仓库一次，用 Node.js 20+ 即可离线查看 15 组固定主盘，无需注册或密钥。仅安装 npm、PyPI 包不含 Skill。
+先看下方八字固定示例，免注册、免密钥、免安装。想排自己的盘又不想配置 API，可以直接[打开网站](https://orbityao-internal-s.tiboresetradar.workers.dev/)。
+
+| 年柱 | 月柱 | 日柱 | 时柱 |
+| :---: | :---: | :---: | :---: |
+| 辛巳 | 庚寅 | **丁卯** | 甲辰 |
+
+这张盘的日干是丁。可追问“为什么十二运有两组？”第一张表逐干计算，第二张表按五行分组。[查看两组对照](ACCESS.md#two-bazi-stage-tables)
+
+用 Node.js 20+ 在源码目录离线读取 15 组固定主盘，支持八字、紫微斗数、奇门遁甲、梅花易数、大六壬和六爻。其余 19 组是 SDK 研习示例。单独安装 npm 或 PyPI 包不包含 Skill。
 
 ```sh
-git clone https://github.com/JackyLoveSunshine/orbityao.git
+git clone --depth 1 --branch skill-v0.1.0 https://github.com/JackyLoveSunshine/orbityao.git
 cd orbityao
-node skills/orbityao/scripts/example.mjs --list
 node skills/orbityao/scripts/example.mjs bazi
+node skills/orbityao/scripts/example.mjs --list
 ```
 
-**辛巳 · 庚寅 · 丁卯 · 甲辰**
-
-在仓库根目录选择下方一种安装方式，重启当前项目的助手后试试 `用离线八字样例解释四柱的顺序。`
-
-**Codex · macOS / Linux · `$orbityao`**
+**安装到当前项目，任选一条**
 
 ```sh
-mkdir -p .agents/skills
-test ! -e .agents/skills/orbityao && cp -R skills/orbityao .agents/skills/
+node skills/install.mjs codex
+node skills/install.mjs claude
 ```
 
-**Claude Code · macOS / Linux · `/orbityao`**
+重启助手并打开当前项目，试问“展示六爻离线样例，哪几爻动？”应为三、四爻。需要明确指定时，Codex 用 `$orbityao`，Claude Code 用 `/orbityao`。
 
-```sh
-mkdir -p .claude/skills
-test ! -e .claude/skills/orbityao && cp -R skills/orbityao .claude/skills/
-```
+| 方式 | 输入 | 免费公测条件 |
+| --- | --- | --- |
+| 离线 | 固定主盘 | 不调用排盘服务，不扣额度。AI 助手自身可能联网。 |
+| 沙盒 | 固定请求 | 联网、专用密钥，每天最多 100 次 |
+| 生产 | 自定义输入 | 联网、专用密钥，有余额时每天最多 20 次 |
 
-自定义输入需另接 [MCP 服务](mcp/README.md)。沙盒仅接受固定样例。生产调用会把排盘参数发送至 OrbitYao，可能消耗额度。请通过宿主的安全配置注入对应权限的密钥，逐次确认调用，切勿把密钥贴入聊天。
+真实参数会发送到 OrbitYao。请[配置 MCP](mcp/README.md) 并逐次确认，不在聊天里粘贴密钥。首次赠送的 100 点不会每天补充。两个在线环境合计每分钟最多 6 次，密钥 24 小时到期。[用量和数据处理](ACCESS.md)
 
-安装命令会跳过已有副本。更新仓库后，请先比较差异再更新安装目录。追加 `--full` 可查看完整固定响应。在其他项目里使用时，把本仓库根目录作为第二个参数传入。
-
-```sh
-node skills/orbityao/scripts/example.mjs ziwei_lunar --full
-node tests/skill.mjs
-```
+[安装、更新、Windows 与跨项目说明](SKILL-GUIDE.md) · [Skill MIT](skills/orbityao/LICENSE)
 
 ## SDK
 
@@ -94,7 +94,7 @@ console.log(demo('bazi').response.result.chart)
 
 在仓库根目录运行 Python 片段，或把 JS 片段保存为根目录下的 .mjs 文件。保留 samples 目录。只接受固定 ID，修改 JSON 不会重新排盘。用 `python3 -B tests/demo.py` 和 `node tests/demo.mjs` 校验样例。下面的在线沙盒调用需要测试密钥，自定义输入需正式密钥。
 
-仅 `sdk/` 下的客户端代码和类型声明适用 [MIT 许可](sdk/LICENSE)，可商用，复制时保留许可和版权声明。样例供本地体验和接入测试，数据集、接口规范、在线服务和核心算法不在该许可内。
+[客户端许可](sdk/LICENSE) 适用于 `sdk/`，[Skill 许可](skills/orbityao/LICENSE) 单独适用于 `skills/orbityao/`。两者均采用 MIT，可商用，复制时保留许可和版权声明。样例供本地体验和接入测试，数据集、接口规范、在线服务和核心算法不在该许可内。
 
 免费公测只开放 Free，付费档位仅供预览。沙盒每日最多 100 次。正式调用首次赠 100 次，每天最多用 20 次，余额不随每日上限重置。前 100 名另赠 500 次，分批到账。两环境合计每分钟最多 6 次，受共享容量和风控限制。每日 UTC 零点重置上限。密钥限一个环境、一个接口，24 小时有效。[控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)可查余额和撤销密钥。
 
