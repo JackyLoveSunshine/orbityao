@@ -22,6 +22,16 @@ function inventory(path){
   }
   return entries
 }
+// Windows may briefly keep a directory busy. Retry only a single filesystem
+// operation, checking the destination again before each attempt.
+function whenFree(operation){
+  for(let i=0;;i++){
+    try{return operation()}catch(error){
+      if(process.platform!=='win32'||i>=4||!['EPERM','EACCES','EBUSY'].includes(error.code)) throw error
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,25*2**i)
+    }
+  }
+}
 // Only copy to a missing path. Node versions differ when errorOnExist meets an existing directory.
 // Keep staging outside host discovery and publish the verified tree in one rename.
 function publish(dest,expected,empty){
@@ -32,15 +42,17 @@ function publish(dest,expected,empty){
     if(JSON.stringify(inventory(copy))!==expected) throw Error()
     folder(dirname(dirname(dest)))
     folder(dirname(dest))
-    const current=lstatSync(dest,{throwIfNoEntry:false,bigint:true})
-    if(empty){
-      // v0.1.0 could leave an empty folder. Never remove a link or a nonempty directory.
-      if(!current?.isDirectory()||current.dev!==empty.dev||current.ino!==empty.ino) throw Error()
+    if(empty) whenFree(()=>{
+      const current=lstatSync(dest,{bigint:true})
+      if(!current.isDirectory()||current.dev!==empty.dev||current.ino!==empty.ino) throw Error()
       rmdirSync(dest)
-    }else if(current) throw Error()
-    renameSync(copy,dest)
+    })
+    whenFree(()=>{
+      if(lstatSync(dest,{throwIfNoEntry:false})) throw Error()
+      renameSync(copy,dest)
+    })
   }finally{
-    rmSync(stage,{recursive:true,force:true})
+    rmSync(stage,{recursive:true,force:true,maxRetries:3})
   }
 }
 try{
@@ -66,7 +78,9 @@ try{
     console.error('Existing copy differs. Compare and back it up first. No files replaced.')
     process.exitCode=2
   }
-}catch{
+}catch(error){
+  const reason=[error.syscall,error.code].filter(x=>typeof x==='string'&&/^[a-zA-Z0-9_]+$/.test(x)).join(' ')
+  if(reason) console.error(reason)
   console.error('Install stopped. Check project path, permissions, links and any partial copy.')
   process.exitCode=1
 }

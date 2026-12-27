@@ -19,7 +19,8 @@ try{
     const old=mkdtempSync(join(dir,'旧版 empty '))
     const residual=join(old,parent,'skills/orbityao')
     mkdirSync(residual,{recursive:true})
-    assert.equal(install(host,old).status,0)
+    const recovery=install(host,old)
+    assert.equal(recovery.status,0,recovery.stderr)
     assert.deepEqual(readFileSync(join(residual,'SKILL.md')),readFileSync(join(root,'skills/orbityao/SKILL.md')))
 
     const again=install(host)
@@ -47,6 +48,24 @@ try{
     assert.deepEqual(readdirSync(join(project,'.agents')),['skills'])
     assert.deepEqual(readdirSync(join(project,'.agents/skills')),[])
     assert.equal(install('codex',project).status,0)
+  }
+  if(process.platform==='win32'){
+    const busy=mkdtempSync(join(dir,'busy '))
+    mkdirSync(join(busy,'.agents/skills/orbityao'),{recursive:true})
+    const stub=join(busy,'busy.cjs')
+    writeFileSync(stub,`const fs=require('node:fs')
+      for(const name of ['rmdirSync','renameSync']){
+        const original=fs[name]
+        fs[name]=(...args)=>{
+          fs[name]=original
+          require('node:module').syncBuiltinESMExports()
+          throw Object.assign(new Error('busy'),{code:'EPERM'})
+        }
+      }
+      require('node:module').syncBuiltinESMExports()`)
+    const result=run('--require',stub,installer,'codex',busy)
+    assert.equal(result.status,0,result.stderr)
+    assert.equal(install('codex',busy).status,0)
   }
   const targetProject=mkdtempSync(join(dir,'target link '))
   const other=mkdtempSync(join(dir,'untouched '))
