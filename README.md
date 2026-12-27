@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Developer console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console) · [API reference](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#docs)
 
-## [OrbitYao Skill v0.1.0](skills/orbityao/SKILL.md) · Chinese charts in your AI assistant
+## [OrbitYao Skill v0.1.1](skills/orbityao/SKILL.md) · Chinese charts in your AI assistant
 
 Try the fixed BaZi example below. No account, key or installation needed to read it. For your own chart without API setup, use the [website](https://orbityao-internal-s.tiboresetradar.workers.dev/en/).
 
@@ -15,7 +15,7 @@ The day stem is 丁. Ask “Why are there two sets of twelve stages?” The firs
 Run 15 fixed chart examples from the source checkout with Node.js 20+. Supports BaZi, Zi Wei Dou Shu, Qi Men Dun Jia, Mei Hua Yi Shu, Da Liu Ren and Liu Yao. The other 19 SDK examples are study operations. The npm and PyPI client packages do not install this Skill.
 
 ```sh
-git clone --depth 1 --branch skill-v0.1.0 https://github.com/JackyLoveSunshine/orbityao.git
+git clone --depth 1 --branch skill-v0.1.1 https://github.com/JackyLoveSunshine/orbityao.git
 cd orbityao
 node skills/orbityao/scripts/example.mjs bazi
 node skills/orbityao/scripts/example.mjs --list
@@ -28,6 +28,8 @@ node skills/install.mjs codex
 node skills/install.mjs claude
 ```
 
+Run the command from the new checkout. If an earlier attempt left an empty Skill folder, the installer can reuse that location. A different nonempty copy is preserved.
+
 Reopen this project in your assistant. Ask “Show the offline Liu Yao example and its moving lines.” Expect lines 3 and 4. If needed invoke explicitly with Codex `$orbityao` or Claude Code `/orbityao`.
 
 | Mode | Inputs | Access and Free beta quota |
@@ -36,7 +38,9 @@ Reopen this project in your assistant. Ask “Show the offline Liu Yao example a
 | Sandbox | Fixed requests | Network + scoped key, up to 100/day |
 | Production | Your inputs | Network + scoped key, up to 20/day while credits remain |
 
-Real inputs go to OrbitYao. Use [MCP setup](mcp/README.md) and confirm each call. Keep keys out of chat. The one-time 100 welcome credits do not refill daily. Both online modes share 6 requests/minute. Keys expire after 24 hours. [Limits and data handling](ACCESS.md)
+Real inputs go to OrbitYao. Use [MCP setup](mcp/README.md) and confirm each call. Keep keys out of chat. The one-time 100 welcome credits do not refill daily. Both online modes share 6 requests/minute. Keys expire after 24 hours. [Limits and data handling](ACCESS.md#before-sending-personal-data)
+
+Confirm the destination before sending personal data. The beta provides no guaranteed API deletion schedule or paid service agreement.
 
 [Install, update, Windows and cross-project use](SKILL-GUIDE.md) · [Skill MIT](skills/orbityao/LICENSE)
 
@@ -94,7 +98,7 @@ console.log(demo('bazi').response.result.chart)
 
 Run the Python snippet from the checkout root or save the JS snippet there as an .mjs file. Keep the samples directory in place. Only fixed IDs work. Editing JSON never recalculates a chart. To verify exact file contents run `python3 -B tests/snapshot.py`. To check the examples run `python3 -B tests/demo.py` and `node tests/demo.mjs`. For live sandbox requests follow the steps below. Custom input requires production access.
 
-The [SDK MIT license](sdk/LICENSE) covers client files under `sdk/`. The [Skill MIT license](skills/orbityao/LICENSE) separately covers `skills/orbityao/`. Include the notice when copying them. The hosted service and sample dataset are separate. [Read the usage and field guide](ACCESS.md) before integration. Free beta includes 100 one-time production credits, up to 20 production calls per day and 100 sandbox calls per day. Paid tiers are previews.
+The [SDK MIT license](sdk/LICENSE) covers client files under `sdk/`. The [Skill MIT license](skills/orbityao/LICENSE) separately covers `skills/orbityao/`. Include the notice when copying them. The hosted service and sample dataset are separate. [Read the usage and field guide](ACCESS.md) before integration. Free beta includes 100 one-time production credits, up to 20 production calls per day and 100 sandbox calls per day. Paid tiers are previews. Neither MIT license covers the installer `skills/install.mjs`.
 
 ## First live sandbox request
 

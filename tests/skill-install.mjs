@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {mkdtempSync,readFileSync,rmSync,writeFileSync,symlinkSync,existsSync} from 'node:fs'
+import {mkdirSync,mkdtempSync,readdirSync,readFileSync,rmSync,writeFileSync,symlinkSync,existsSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
@@ -7,11 +7,21 @@ import {tmpdir} from 'node:os'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const dir=mkdtempSync(join(tmpdir(),'oy path '))
 const run=(...args)=>spawnSync(process.execPath,args,{cwd:dir,env:{},encoding:'utf8'})
-const install=(...args)=>run(join(root,'skills/install.mjs'),...args)
+const installer=join(root,'skills/install.mjs')
+const install=(...args)=>run(installer,...args)
 try{
   assert.equal(install('other').status,1)
   for(const [host,parent] of [['codex','.agents'],['claude','.claude']]){
-    assert.equal(install(host,dir).status,0)
+    const fresh=install(host,dir)
+    assert.equal(fresh.status,0,fresh.stderr)
+    assert.match(fresh.stdout,/Installed OrbitYao Skill 0\.1\.1/)
+    assert.deepEqual(readdirSync(join(dir,parent)),['skills'])
+    const old=mkdtempSync(join(dir,'旧版 empty '))
+    const residual=join(old,parent,'skills/orbityao')
+    mkdirSync(residual,{recursive:true})
+    assert.equal(install(host,old).status,0)
+    assert.deepEqual(readFileSync(join(residual,'SKILL.md')),readFileSync(join(root,'skills/orbityao/SKILL.md')))
+
     const again=install(host)
     assert.equal(again.status,0)
     assert.match(again.stdout,/Already installed/)
@@ -26,6 +36,24 @@ try{
     assert.equal(install(host).status,2)
     assert.equal(readFileSync(existing,'utf8'),'local edit')
   }
+  // A failed copy or publish must not leave a discoverable partial Skill.
+  for(const method of ['cpSync','renameSync']){
+    const project=mkdtempSync(join(dir,'failed '))
+    const stub=join(project,'fail.cjs')
+    writeFileSync(stub,`const fs=require('node:fs')
+      fs.${method}=()=>{throw new Error('simulated failure')}
+      require('node:module').syncBuiltinESMExports()`)
+    assert.equal(run('--require',stub,installer,'codex',project).status,1)
+    assert.deepEqual(readdirSync(join(project,'.agents')),['skills'])
+    assert.deepEqual(readdirSync(join(project,'.agents/skills')),[])
+    assert.equal(install('codex',project).status,0)
+  }
+  const targetProject=mkdtempSync(join(dir,'target link '))
+  const other=mkdtempSync(join(dir,'untouched '))
+  mkdirSync(join(targetProject,'.agents/skills'),{recursive:true})
+  symlinkSync(other,join(targetProject,'.agents/skills/orbityao'),'junction')
+  assert.equal(install('codex',targetProject).status,1)
+  assert.deepEqual(readdirSync(other),[])
   const linkProject=mkdtempSync(join(dir,'links'))
   symlinkSync(dir,join(linkProject,'.agents'),'junction')
   assert.equal(install('codex',linkProject).status,1)
@@ -37,4 +65,4 @@ assert.deepEqual(sections.find(t=>t.title==='四柱详盘').rows.slice(-2),[
 assert.deepEqual(professional.find(t=>t.title==='十二运 · 分组口径').rows,[
   ['柱位','日干十二运','本柱自坐'],['年柱','临官','长生'],['月柱','长生','绝'],
   ['日柱','沐浴','沐浴'],['时柱','冠带','衰']])
-console.log('PASS installer, existing copies, paths, links, summary and both BaZi tables')
+console.log('PASS fresh installs, empty recovery, conflicts, failure cleanup, paths, links, summary and both BaZi tables')

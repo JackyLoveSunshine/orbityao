@@ -2,7 +2,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [在线排盘](https://orbityao-internal-s.tiboresetradar.workers.dev/) · [开发者控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)
 
-## [OrbitYao Skill v0.1.0](skills/orbityao/SKILL.md) · 用 AI 助手看六种排盘
+## [OrbitYao Skill v0.1.1](skills/orbityao/SKILL.md) · 用 AI 助手看六种排盘
 
 先看下方八字固定示例，免注册、免密钥、免安装。想排自己的盘又不想配置 API，可以直接[打开网站](https://orbityao-internal-s.tiboresetradar.workers.dev/)。
 
@@ -15,7 +15,7 @@
 用 Node.js 20+ 在源码目录离线读取 15 组固定主盘，支持八字、紫微斗数、奇门遁甲、梅花易数、大六壬和六爻。其余 19 组是 SDK 研习示例。单独安装 npm 或 PyPI 包不包含 Skill。
 
 ```sh
-git clone --depth 1 --branch skill-v0.1.0 https://github.com/JackyLoveSunshine/orbityao.git
+git clone --depth 1 --branch skill-v0.1.1 https://github.com/JackyLoveSunshine/orbityao.git
 cd orbityao
 node skills/orbityao/scripts/example.mjs bazi
 node skills/orbityao/scripts/example.mjs --list
@@ -28,6 +28,8 @@ node skills/install.mjs codex
 node skills/install.mjs claude
 ```
 
+请从新版仓库目录运行。旧版安装失败留下的空目录可直接重新安装。已有内容与新版不同会原样保留。
+
 重启助手并打开当前项目，试问“展示六爻离线样例，哪几爻动？”应为三、四爻。需要明确指定时，Codex 用 `$orbityao`，Claude Code 用 `/orbityao`。
 
 | 方式 | 输入 | 免费公测条件 |
@@ -36,7 +38,9 @@ node skills/install.mjs claude
 | 沙盒 | 固定请求 | 联网、专用密钥，每天最多 100 次 |
 | 生产 | 自定义输入 | 联网、专用密钥，有余额时每天最多 20 次 |
 
-真实参数会发送到 OrbitYao。请[配置 MCP](mcp/README.md) 并逐次确认，不在聊天里粘贴密钥。首次赠送的 100 点不会每天补充。两个在线环境合计每分钟最多 6 次，密钥 24 小时到期。[用量和数据处理](ACCESS.md)
+真实参数会发送到 OrbitYao。请[配置 MCP](mcp/README.md) 并逐次确认，不在聊天里粘贴密钥。首次赠送的 100 点不会每天补充。两个在线环境合计每分钟最多 6 次，密钥 24 小时到期。[用量和数据处理](ACCESS.md#before-sending-personal-data)
+
+发送个人数据前请核对目的地址。公测期间未承诺 API 数据删除期限，也未提供付费服务协议。
 
 [安装、更新、Windows 与跨项目说明](SKILL-GUIDE.md) · [Skill MIT](skills/orbityao/LICENSE)
 
@@ -94,7 +98,7 @@ console.log(demo('bazi').response.result.chart)
 
 在仓库根目录运行 Python 片段，或把 JS 片段保存为根目录下的 .mjs 文件。保留 samples 目录。只接受固定 ID，修改 JSON 不会重新排盘。用 `python3 -B tests/demo.py` 和 `node tests/demo.mjs` 校验样例。下面的在线沙盒调用需要测试密钥，自定义输入需正式密钥。
 
-[客户端许可](sdk/LICENSE) 适用于 `sdk/`，[Skill 许可](skills/orbityao/LICENSE) 单独适用于 `skills/orbityao/`。两者均采用 MIT，可商用，复制时保留许可和版权声明。样例供本地体验和接入测试，数据集、接口规范、在线服务和核心算法不在该许可内。
+[客户端许可](sdk/LICENSE) 适用于 `sdk/`，[Skill 许可](skills/orbityao/LICENSE) 单独适用于 `skills/orbityao/`。两者均采用 MIT，可商用，复制时保留许可和版权声明。样例供本地体验和接入测试，数据集、接口规范、在线服务和核心算法不在该许可内。这两份 MIT 许可均不包含安装程序 `skills/install.mjs`。
 
 免费公测只开放 Free，付费档位仅供预览。沙盒每日最多 100 次。正式调用首次赠 100 次，每天最多用 20 次，余额不随每日上限重置。前 100 名另赠 500 次，分批到账。两环境合计每分钟最多 6 次，受共享容量和风控限制。每日 UTC 零点重置上限。密钥限一个环境、一个接口，24 小时有效。[控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)可查余额和撤销密钥。
 

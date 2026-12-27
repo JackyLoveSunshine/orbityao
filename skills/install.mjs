@@ -1,6 +1,6 @@
 // Project-local only. Keep existing installs. Check the project directory and its install subdirectories.
-import {cpSync, lstatSync, mkdirSync, readFileSync, readdirSync} from 'node:fs'
-import {join,resolve} from 'node:path'
+import {cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmdirSync, rmSync} from 'node:fs'
+import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const source=fileURLToPath(new URL('./orbityao',import.meta.url))
@@ -22,29 +22,49 @@ function inventory(path){
   }
   return entries
 }
+// Only copy to a missing path. Node versions differ when errorOnExist meets an existing directory.
+// Keep staging outside host discovery and publish the verified tree in one rename.
+function publish(dest,expected,empty){
+  const stage=mkdtempSync(join(dirname(dirname(dest)),'.orbityao-'))
+  const copy=join(stage,'orbityao')
+  try{
+    cpSync(source,copy,{recursive:true,force:false,errorOnExist:true})
+    if(JSON.stringify(inventory(copy))!==expected) throw Error()
+    folder(dirname(dirname(dest)))
+    folder(dirname(dest))
+    const current=lstatSync(dest,{throwIfNoEntry:false,bigint:true})
+    if(empty){
+      // v0.1.0 could leave an empty folder. Never remove a link or a nonempty directory.
+      if(!current?.isDirectory()||current.dev!==empty.dev||current.ino!==empty.ino) throw Error()
+      rmdirSync(dest)
+    }else if(current) throw Error()
+    renameSync(copy,dest)
+  }finally{
+    rmSync(stage,{recursive:true,force:true})
+  }
+}
 try{
   let dest=resolve(directory??'.')
   folder(dest)
   folder(source)
   const expected=JSON.stringify(inventory(source))
+  if(!lstatSync(join(source,'SKILL.md')).isFile()) throw Error()
   for(const part of [host==='codex'?'.agents':'.claude','skills']){
     dest=join(dest,part)
     if(!lstatSync(dest,{throwIfNoEntry:false})) mkdirSync(dest)
     folder(dest)
   }
   dest=join(dest,'orbityao')
-  if(lstatSync(dest,{throwIfNoEntry:false})){
-    folder(dest)
-    if(JSON.stringify(inventory(dest))===expected) console.log('Already installed: OrbitYao Skill 0.1.0')
-    else {
-      console.error('Existing copy differs. Compare and back it up first. No files replaced.')
-      process.exitCode=2
-    }
+  const current=lstatSync(dest,{throwIfNoEntry:false,bigint:true})
+  if(current) folder(dest)
+  if(!current||readdirSync(dest).length===0){
+    publish(dest,expected,current)
+    console.log('Installed OrbitYao Skill 0.1.1. Reopen your project.')
+  }else if(JSON.stringify(inventory(dest))===expected){
+    console.log('Already installed: OrbitYao Skill 0.1.1')
   }else{
-    mkdirSync(dest)
-    cpSync(source,dest,{recursive:true,force:false,errorOnExist:true})
-    if(JSON.stringify(inventory(dest))!==expected) throw Error()
-    console.log('Installed OrbitYao Skill 0.1.0. Reopen your project.')
+    console.error('Existing copy differs. Compare and back it up first. No files replaced.')
+    process.exitCode=2
   }
 }catch{
   console.error('Install stopped. Check project path, permissions, links and any partial copy.')

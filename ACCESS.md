@@ -43,13 +43,17 @@ Run `python3 -B tests/snapshot.py` from the checkout root to compare the SHA-256
 
 ## Skill distribution
 
-The [Skill license](skills/orbityao/LICENSE) applies only to files under `skills/orbityao/`. Commercial integration, modification and redistribution of those files are permitted under MIT with the copyright and permission notice retained. The separate SDK license remains unchanged. Neither grant covers the sample dataset, OpenAPI documents, MCP server, hosted algorithms, brand rights, service access or commercial service commitments. [Installation and version guide](SKILL-GUIDE.md).
+The [Skill license](skills/orbityao/LICENSE) applies only to files under `skills/orbityao/`. Commercial integration, modification and redistribution of those files are permitted under MIT with the copyright and permission notice retained. The separate SDK license remains unchanged. The installer `skills/install.mjs` is outside both MIT grants. This release grants no separate permission to redistribute the installer. Neither grant covers the sample dataset, OpenAPI documents, MCP server, hosted algorithms, brand rights, service access or commercial service commitments. [Installation and version guide](SKILL-GUIDE.md).
 
 ## Before sending personal data
 
+Official chart pages · [English](https://orbityao-internal-s.tiboresetradar.workers.dev/en/) · [简体中文](https://orbityao-internal-s.tiboresetradar.workers.dev/) · [繁體中文](https://orbityao-internal-s.tiboresetradar.workers.dev/zh-hant/)
+
+Check the full address before entering data. Use the [developer console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console) to manage keys. Never paste a key into a chart, a prompt or a feedback form.
+
 The offline reader opens local files. An AI host can still process prompts and tool output under its own policies. Use synthetic data for evaluation. For a personal chart, confirm the fields and destination first. Do not include names, contact details or unrelated data. Online requests go to OrbitYao over HTTPS for authentication, risk checks, quota accounting and chart calculation. Sandbox is online too.
 
-Operational records include key hashes and scope, usage references, quota and outcome data. Expiry or revocation of a key does not erase those records. This beta does not promise a deletion interval for API data, automatic deletion of all request data, or a service-level commitment. Website analytics settings do not establish API retention. For a data-handling or deletion enquiry, use the website's Feedback control with a general question only. Never post identifiers or personal inputs in public issues. If a specific retention period or commercial agreement is required, resolve those terms before sending personal data. This Skill has no subscription checkout or automatic paid upgrade.
+Operational records include key hashes and scope, usage references, quota and outcome data. The 24-hour key lifetime limits access. Expiry or revocation of a key does not erase those records. This beta does not promise a deletion interval for API data, automatic deletion of all request data, or a service-level commitment. Website analytics settings do not establish API retention. For a data-handling or deletion enquiry, use the website's Feedback control with a general question only. Never post identifiers or personal inputs in public issues. If a specific retention period or commercial agreement is required, resolve those terms before sending personal data. This Skill has no subscription checkout or automatic paid upgrade.
 
 ## Two BaZi stage tables
 

@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [線上排盤](https://orbityao-internal-s.tiboresetradar.workers.dev/zh-hant/) · [開發者控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)
 
-## [OrbitYao Skill v0.1.0](skills/orbityao/SKILL.md) · 用 AI 助理看六種排盤
+## [OrbitYao Skill v0.1.1](skills/orbityao/SKILL.md) · 用 AI 助理看六種排盤
 
 直接看下方八字固定範例，免註冊、免金鑰、免安裝。想排自己的盤又不想設定 API，可以[前往網站](https://orbityao-internal-s.tiboresetradar.workers.dev/zh-hant/)。
 
@@ -15,7 +15,7 @@
 用 Node.js 20+ 在原始碼目錄離線讀取 15 組固定主盤，支援八字、紫微斗數、奇門遁甲、梅花易數、大六壬和六爻。其餘 19 組是 SDK 研習範例。單獨安裝 npm 或 PyPI 套件不包含 Skill。
 
 ```sh
-git clone --depth 1 --branch skill-v0.1.0 https://github.com/JackyLoveSunshine/orbityao.git
+git clone --depth 1 --branch skill-v0.1.1 https://github.com/JackyLoveSunshine/orbityao.git
 cd orbityao
 node skills/orbityao/scripts/example.mjs bazi
 node skills/orbityao/scripts/example.mjs --list
@@ -28,6 +28,8 @@ node skills/install.mjs codex
 node skills/install.mjs claude
 ```
 
+請從新版儲存庫目錄執行。舊版安裝失敗留下的空目錄可直接重新安裝。已有內容與新版不同時會原樣保留。
+
 重新啟動助理並開啟此專案，試問「展示六爻離線範例，哪幾爻動？」應為三、四爻。需要明確指定時，Codex 用 `$orbityao`，Claude Code 用 `/orbityao`。
 
 | 方式 | 輸入 | 免費公測條件 |
@@ -36,7 +38,9 @@ node skills/install.mjs claude
 | 沙盒 | 固定請求 | 連網、專用金鑰，每天最多 100 次 |
 | 正式 | 自訂輸入 | 連網、專用金鑰，有餘額時每天最多 20 次 |
 
-實際參數會送到 OrbitYao。請[設定 MCP](mcp/README.md) 並逐次確認，切勿在聊天中貼上金鑰。首次贈送的 100 點不會每天補充。兩個線上環境合計每分鐘最多 6 次，金鑰 24 小時到期。[用量與資料處理](ACCESS.md)
+實際參數會送到 OrbitYao。請[設定 MCP](mcp/README.md) 並逐次確認，切勿在聊天中貼上金鑰。首次贈送的 100 點不會每天補充。兩個線上環境合計每分鐘最多 6 次，金鑰 24 小時到期。[用量與資料處理](ACCESS.md#before-sending-personal-data)
+
+傳送個人資料前請核對目的地。公測期間未承諾 API 資料刪除期限，也未提供付費服務協議。
 
 [安裝、更新、Windows 與跨專案說明](SKILL-GUIDE.md) · [Skill MIT](skills/orbityao/LICENSE)
 
@@ -94,7 +98,7 @@ console.log(demo('bazi').response.result.chart)
 
 在專案根目錄執行 Python 片段，或將 JS 片段存成根目錄下的 .mjs 檔。保留 samples 目錄。只接受固定 ID，編輯 JSON 不會重新排盤。以 `python3 -B tests/demo.py` 和 `node tests/demo.mjs` 檢查範例。下方線上沙盒呼叫需要測試金鑰，自訂輸入需正式金鑰。
 
-[用戶端授權](sdk/LICENSE) 適用於 `sdk/`，[Skill 授權](skills/orbityao/LICENSE) 單獨適用於 `skills/orbityao/`。兩者均採用 MIT，可商用，複製時保留授權和著作權聲明。範例供本機體驗和整合測試，資料集、介面規格、線上服務和核心演算法不在此授權內。
+[用戶端授權](sdk/LICENSE) 適用於 `sdk/`，[Skill 授權](skills/orbityao/LICENSE) 單獨適用於 `skills/orbityao/`。兩者均採用 MIT，可商用，複製時保留授權和著作權聲明。範例供本機體驗和整合測試，資料集、介面規格、線上服務和核心演算法不在此授權內。這兩份 MIT 授權均不包含安裝程式 `skills/install.mjs`。
 
 免費公測僅開放 Free，付費方案僅供預覽。沙盒每日最多 100 次。正式呼叫首次贈送 100 次，每日最多用 20 次，餘額不隨每日上限重置。前 100 名另贈 500 次，分批入帳。兩環境合計每分鐘最多 6 次，受共用容量與安全限制。每日 UTC 零時重置上限。金鑰限單一環境和介面，24 小時有效。[控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)可查餘額和撤銷金鑰。
 
