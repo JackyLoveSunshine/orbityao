@@ -1,5 +1,6 @@
 // Project-local only. Keep existing installs. Check the project directory and its install subdirectories.
-import {cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmdirSync, rmSync} from 'node:fs'
+import {lstatSync, mkdirSync, writeFileSync, readFileSync, readdirSync, renameSync, rmdirSync, rmSync} from 'node:fs'
+import {randomUUID} from 'node:crypto'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -22,37 +23,34 @@ function inventory(path){
   }
   return entries
 }
-// Windows may briefly keep a directory busy. Retry only a single filesystem
-// operation, checking the destination again before each attempt.
-function whenFree(operation){
-  for(let i=0;;i++){
-    try{return operation()}catch(error){
-      if(process.platform!=='win32'||i>=4||!['EPERM','EACCES','EBUSY'].includes(error.code)) throw error
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,25*2**i)
-    }
+// Write only the inspected files into a fresh directory. Keep the Unicode
+// project path intact without a recursive cp or temporary name round-trip.
+function materialize(path,entries){
+  mkdirSync(path)
+  for(const [name,data] of entries){
+    const child=join(path,name)
+    if(Array.isArray(data)) materialize(child,data)
+    else writeFileSync(child,data,{encoding:'base64',flag:'wx'})
   }
 }
-// Only copy to a missing path. Node versions differ when errorOnExist meets an existing directory.
-// Keep staging outside host discovery and publish the verified tree in one rename.
 function publish(dest,expected,empty){
-  const stage=mkdtempSync(join(dirname(dirname(dest)),'.orbityao-'))
+  const stage=join(dirname(dirname(dest)),'.orbityao-'+randomUUID())
+  mkdirSync(stage,{mode:0o700})
   const copy=join(stage,'orbityao')
   try{
-    cpSync(source,copy,{recursive:true,force:false,errorOnExist:true})
+    materialize(copy,JSON.parse(expected))
     if(JSON.stringify(inventory(copy))!==expected) throw Error()
     folder(dirname(dirname(dest)))
     folder(dirname(dest))
-    if(empty) whenFree(()=>{
-      const current=lstatSync(dest,{bigint:true})
-      if(!current.isDirectory()||current.dev!==empty.dev||current.ino!==empty.ino) throw Error()
+    const current=lstatSync(dest,{throwIfNoEntry:false,bigint:true})
+    if(empty){
+      // v0.1.0 could leave an empty folder. Never remove a link or a nonempty directory.
+      if(!current?.isDirectory()||current.dev!==empty.dev||current.ino!==empty.ino) throw Error()
       rmdirSync(dest)
-    })
-    whenFree(()=>{
-      if(lstatSync(dest,{throwIfNoEntry:false})) throw Error()
-      renameSync(copy,dest)
-    })
+    }else if(current) throw Error()
+    renameSync(copy,dest)
   }finally{
-    rmSync(stage,{recursive:true,force:true,maxRetries:3})
+    rmSync(stage,{recursive:true,force:true})
   }
 }
 try{
