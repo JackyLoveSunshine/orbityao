@@ -2,6 +2,46 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Developer console](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console) · [API reference](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#docs)
 
+## AI assistants · OrbitYao Skill
+
+Use [the official Skill](skills/orbityao/SKILL.md) for BaZi, Zi Wei Dou Shu, Qi Men Dun Jia, Mei Hua Yi Shu, Da Liu Ren and Liu Yao. Clone this repository once. Node.js 20+ reads 15 fixed chart examples offline without an account or key. The npm and PyPI packages alone do not include the Skill.
+
+```sh
+git clone https://github.com/JackyLoveSunshine/orbityao.git
+cd orbityao
+node skills/orbityao/scripts/example.mjs --list
+node skills/orbityao/scripts/example.mjs bazi
+```
+
+**辛巳 · 庚寅 · 丁卯 · 甲辰**
+
+From the repository root, pick one project install below. Restart your assistant here and try `Show the offline BaZi example and explain the four pillars.`
+
+**Codex · macOS / Linux · `$orbityao`**
+
+```sh
+mkdir -p .agents/skills
+test ! -e .agents/skills/orbityao && cp -R skills/orbityao .agents/skills/
+```
+
+**Claude Code · macOS / Linux · `/orbityao`**
+
+```sh
+mkdir -p .claude/skills
+test ! -e .claude/skills/orbityao && cp -R skills/orbityao .claude/skills/
+```
+
+For your own inputs, configure [MCP](mcp/README.md) separately. Sandbox accepts fixed examples only. Production sends chart inputs to OrbitYao and may consume credits. Use a scoped key through secure host settings and confirm each call. Never paste keys into chat.
+
+The copy commands skip existing installs. After updating, compare your installed copy with the source before replacing it. To see the complete stored response, append `--full`. For another project, supply the checkout root after the ID.
+
+```sh
+node skills/orbityao/scripts/example.mjs ziwei_lunar --full
+node tests/skill.mjs
+```
+
+## SDK
+
 [Run a chart card · English field guide · TypeScript · errors · local packages](INTEGRATION.md)
 
 [Install locally](INTEGRATION.md#local-package-checks) · [FAQ](INTEGRATION.md#faq) · [Compare two Zi Wei charts](INTEGRATION.md#compare-two-zi-wei-charts)

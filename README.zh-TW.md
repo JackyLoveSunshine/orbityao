@@ -2,6 +2,46 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [線上排盤](https://orbityao-internal-s.tiboresetradar.workers.dev/zh-hant/) · [開發者控制台](https://orbityao-internal-s.tiboresetradar.workers.dev/developers/#console)
 
+## AI 助理 · OrbitYao 官方 Skill
+
+[官方 Skill](skills/orbityao/SKILL.md) 支援八字、紫微斗數、奇門遁甲、梅花易數、大六壬和六爻。下載本儲存庫一次，用 Node.js 20+ 即可離線查看 15 組固定命盤與卦例，無須註冊或金鑰。單獨安裝 npm、PyPI 套件不含 Skill。
+
+```sh
+git clone https://github.com/JackyLoveSunshine/orbityao.git
+cd orbityao
+node skills/orbityao/scripts/example.mjs --list
+node skills/orbityao/scripts/example.mjs bazi
+```
+
+**辛巳 · 庚寅 · 丁卯 · 甲辰**
+
+在儲存庫根目錄選擇下方一種安裝方式，重新啟動此專案的助理後試試 `用離線八字範例解釋四柱的順序。`
+
+**Codex · macOS / Linux · `$orbityao`**
+
+```sh
+mkdir -p .agents/skills
+test ! -e .agents/skills/orbityao && cp -R skills/orbityao .agents/skills/
+```
+
+**Claude Code · macOS / Linux · `/orbityao`**
+
+```sh
+mkdir -p .claude/skills
+test ! -e .claude/skills/orbityao && cp -R skills/orbityao .claude/skills/
+```
+
+自訂輸入需另接 [MCP 服務](mcp/README.md)。沙盒僅接受固定範例。正式呼叫會將排盤參數傳送至 OrbitYao，可能消耗額度。請透過宿主的安全設定注入對應權限的金鑰，逐次確認呼叫，切勿將金鑰貼入對話。
+
+安裝指令會略過既有副本。更新儲存庫後，請先比較差異再更新安裝目錄。加上 `--full` 可查看完整固定回應。在其他專案使用時，將本儲存庫根目錄作為第二個參數傳入。
+
+```sh
+node skills/orbityao/scripts/example.mjs ziwei_lunar --full
+node tests/skill.mjs
+```
+
+## SDK
+
 [執行完整卡片範例、六盤英文字段說明、型別、錯誤處理與本機打包（英文）](INTEGRATION.md)
 
 [本機安裝](INTEGRATION.md#local-package-checks) · [常見問題](INTEGRATION.md#faq) · [用 Python 比對紫微兩種曆法](INTEGRATION.md#compare-two-zi-wei-charts)

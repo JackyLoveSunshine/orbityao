@@ -1,0 +1,4 @@
+interface:
+  display_name: "OrbitYao"
+  short_description: "Explore six Chinese charts or compare calculation settings"
+  default_prompt: "Use $orbityao to show a fixed offline BaZi example and explain its four columns."
